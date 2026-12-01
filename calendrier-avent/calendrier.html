@@ -675,7 +675,7 @@ $('#p-cancel').onclick=()=>$('#pdlg').hidden=true;
 $('#p-go').onclick=()=>{parent=true;$('#pdlg').hidden=true;refresh();toast('Mode parent : toutes les fenêtres sont accessibles')};
 $('#p-reset').onclick=()=>{opened.clear();save();$('#pdlg').hidden=true;refresh();toast('Toutes les fenêtres ont été refermées')};
 
-const Music=(()=>{
+const Synth=(()=>{
 let ctx=null,master=null,on=false,dk=1,timers=[],srcs=[],idx=0,keep=null,X=null,bus=null;const VOL=.6,SR=32000;
 const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
 const NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -726,6 +726,15 @@ function start(){if(!ctx&&!init())return false;unlock();if(ctx.resume)ctx.resume
 function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(0.0001,t,.2);const ss=srcs;srcs=[];try{keep&&keep.pause()}catch(e){}setTimeout(()=>{ss.forEach(x=>{try{x.stop()}catch(e){}});if(!on&&ctx.suspend)ctx.suspend()},900)}
 function duck(x){dk=x;if(on)master.gain.setTargetAtTime(VOL*dk,ctx.currentTime,.4)}
 return{start,stop,duck,isOn:()=>on,state:()=>ctx?ctx.state:'none'}})();
+const Music=(()=>{
+const VOL=.7;let mode=null,want=false,dk=1,fadeT=null,A=null;
+function el(){if(A)return A;A=new Audio();A.src='musique-noel.mp3';A.loop=true;A.preload='auto';A.setAttribute('playsinline','');A.addEventListener('error',()=>{if(want&&mode==='file'){mode='synth';Synth.start()}});return A}
+function fade(to,ms){clearInterval(fadeT);const a=el();const from=a.volume,st=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-st)/ms);try{a.volume=Math.max(0,Math.min(1,from+(to-from)*k))}catch(e){}if(k>=1){clearInterval(fadeT);if(to===0&&!want)a.pause()}},50)}
+function start(){want=true;if(mode==='synth')return Synth.start();const a=el();mode='file';try{a.volume=0}catch(e){}let pr;try{pr=a.play()}catch(e){pr=Promise.reject(e)}
+if(pr&&pr.then)pr.then(()=>fade(VOL*dk,1200),()=>{if(!want)return;mode='synth';if(!Synth.start())toast("La musique n'est pas disponible sur ce navigateur")});else fade(VOL*dk,1200);return true}
+function stop(){want=false;if(mode==='synth'){Synth.stop();mode=null;return}if(A)fade(0,600)}
+function duck(x){dk=x;if(mode==='synth')Synth.duck(x);else if(want&&A)fade(VOL*dk,500)}
+return{start,stop,duck,isOn:()=>want,state:()=>mode==='synth'?Synth.state():(A&&!A.paused?'running':'pending')}})();
 
 const mus=$('#mus');
 function setMus(play,remember){if(play){if(!Music.start()){toast("La musique n'est pas disponible sur ce navigateur");return}}else Music.stop();mus.classList.toggle('on',Music.isOn());mus.classList.remove('wait');mus.setAttribute('aria-pressed',String(Music.isOn()));if(remember){try{localStorage.setItem('avent2026.music',play?'1':'0')}catch(e){}}}
