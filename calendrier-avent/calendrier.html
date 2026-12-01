@@ -698,14 +698,19 @@ bell(t,72,.12);bell(t,76,.1);bell(t,79,.1);return t-t0+3}
 function ambient(t0){const seq=['C','Am','F','G','C','Em','Dm','G'],L=4.2;seq.forEach((ch,i)=>{const tb=t0+i*L,c=CH[ch];c.slice(1).forEach(m=>pad(tb,m+12,.035,L));harp(tb,c[0],.3);for(let k=0;k<3;k++){const m=c[(Math.random()*4)|0]+24+(Math.random()<.3?12:0);box(tb+k*1.3+Math.random()*.4,m,.12+Math.random()*.08)}});return seq.length*L+1.5}
 const PL=[t=>silent(t,'a'),ambient,t=>silent(t,'b'),ambient];
 function next(){if(!on)return;const d=PL[idx%PL.length](ctx.currentTime+.1);idx++;timers.push(setTimeout(next,Math.max(1,d-.6)*1000))}
-function start(){if(!ctx&&!init())return false;if(ctx.resume)ctx.resume();if(on)return true;on=true;bus=ctx.createGain();bus.connect(master);bus.connect(rev);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(VOL*dk,ctx.currentTime,.5);next();return true}
-function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.0001,ctx.currentTime,.2);const b=bus;setTimeout(()=>{try{b.disconnect()}catch(e){}if(!on&&ctx.suspend)ctx.suspend()},1200)}
+let keep=null;
+function unlock(){
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+try{if(!keep){const n=8000,buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);keep=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));keep.loop=true;keep.setAttribute('playsinline','')}const pr=keep.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
+try{const sb=ctx.createBufferSource();sb.buffer=ctx.createBuffer(1,1,22050);sb.connect(ctx.destination);sb.start(0)}catch(e){}}
+function start(){if(!ctx&&!init())return false;unlock();if(ctx.resume)ctx.resume();if(on)return true;on=true;bus=ctx.createGain();bus.connect(master);bus.connect(rev);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(VOL*dk,ctx.currentTime,.5);next();return true}
+function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.0001,ctx.currentTime,.2);const b=bus;try{keep&&keep.pause()}catch(e){}setTimeout(()=>{try{b.disconnect()}catch(e){}if(!on&&ctx.suspend)ctx.suspend()},1200)}
 function duck(x){dk=x;if(on)master.gain.setTargetAtTime(VOL*dk,ctx.currentTime,.4)}
-return{start,stop,duck,isOn:()=>on}})();
+return{start,stop,duck,isOn:()=>on,state:()=>ctx?ctx.state:'none'}})();
 
 const mus=$('#mus');
 function setMus(play,remember){if(play){if(!Music.start()){toast("La musique n'est pas disponible sur ce navigateur");return}}else Music.stop();mus.classList.toggle('on',Music.isOn());mus.classList.remove('wait');mus.setAttribute('aria-pressed',String(Music.isOn()));if(remember){try{localStorage.setItem('avent2026.music',play?'1':'0')}catch(e){}}}
-mus.onclick=()=>{const p=!Music.isOn();setMus(p,true);toast(p?'Musique de Noël activée':'Musique coupée')};
+mus.onclick=()=>{const p=!Music.isOn();setMus(p,true);toast(p?'Musique de Noël activée':'Musique coupée');if(p)setTimeout(()=>{if(Music.isOn()&&Music.state()!=='running')toast('Le navigateur bloque le son : touchez de nouveau « Musique »')},1500)};
 let pref=false;try{pref=localStorage.getItem('avent2026.music')==='1'}catch(e){}
 if(pref){mus.classList.add('wait');const h=e=>{document.removeEventListener('pointerdown',h,true);document.removeEventListener('keydown',h,true);if(e.target&&e.target.closest&&e.target.closest('#mus'))return;setMus(true,false)};document.addEventListener('pointerdown',h,true);document.addEventListener('keydown',h,true)}
 
