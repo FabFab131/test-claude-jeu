@@ -25,32 +25,33 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
+html{overflow-x:clip}
 body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
-.scene{position:fixed;inset:0;z-index:0}
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden}
 .scene svg{width:100%;height:100%;display:block}
 .tw{animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
 .shoot{animation:shoot 11s linear infinite;opacity:0}
 @keyframes shoot{0%,88%{opacity:0;transform:translate(0,0)}90%{opacity:1}96%{opacity:0;transform:translate(-260px,120px)}100%{opacity:0}}
-.app{position:relative;z-index:1;min-height:100%;display:grid;grid-template-columns:minmax(250px,26vw) 1fr;gap:2vw;align-items:center;padding:max(2.5vh,12px) max(3vw,16px,env(safe-area-inset-right,0px)) max(2.5vh,12px) max(3vw,16px,env(safe-area-inset-left,0px))}
+.app{position:relative;z-index:1;height:100dvh;display:grid;grid-template-columns:minmax(240px,28vw) 1fr;grid-template-rows:minmax(0,1fr);gap:2vw;align-items:center;padding:max(2.5vh,12px) max(3vw,16px,env(safe-area-inset-right,0px)) max(2.5vh,12px) max(3vw,16px,env(safe-area-inset-left,0px))}
 .app::before{content:"";position:fixed;inset:0 auto 0 0;width:44vw;z-index:-1;background:linear-gradient(90deg,rgba(5,10,29,.82),rgba(5,10,29,.55) 60%,rgba(5,10,29,0));pointer-events:none}
 .side{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:2.2vh}
-h1{font:700 clamp(34px,3.9vw,62px)/1.02 'Cormorant Garamond',serif;margin:0;color:var(--gold2);letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.5)}
-.sub{margin:.5vh 0 0;font-size:clamp(15px,1.25vw,20px);color:#d9cfb8}
-.wreath{width:min(100%,300px)}
-.today{background:rgba(10,18,48,.72);border:1px solid rgba(242,195,91,.35);border-radius:18px;padding:16px 18px}
-.today .d{font:700 clamp(22px,2vw,32px)/1.1 'Cormorant Garamond',serif;color:var(--gold2)}
-.today .l{font-size:clamp(14px,1.1vw,18px);color:#d9cfb8;margin-top:4px}
-.cta{margin-top:12px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#f7d27a,#e3a83c);color:#3a2408;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:clamp(15px,1.2vw,19px);cursor:pointer;box-shadow:0 4px 0 #a8731f}
+h1{font:700 clamp(30px,7.6vmin,150px)/1.02 'Cormorant Garamond',serif;margin:0;color:var(--gold2);letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.sub{margin:.5vh 0 0;font-size:clamp(14px,2.3vmin,42px);color:#d9cfb8}
+.wreath{width:min(100%,42vmin)}
+.today{background:rgba(10,18,48,.72);border:1px solid rgba(242,195,91,.35);border-radius:2.2vmin;padding:2vmin 2.4vmin}
+.today .d{font:700 clamp(20px,3.9vmin,70px)/1.1 'Cormorant Garamond',serif;color:var(--gold2)}
+.today .l{font-size:clamp(14px,2.1vmin,36px);color:#d9cfb8;margin-top:4px}
+.cta{margin-top:12px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(#f7d27a,#e3a83c);color:#3a2408;border:0;border-radius:999px;padding:.7em 1.3em;font-weight:800;font-size:clamp(15px,2.3vmin,38px);cursor:pointer;box-shadow:0 4px 0 #a8731f}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #a8731f}
 .cta:focus-visible,.nav button:focus-visible,.x:focus-visible,.yt:focus-visible,.reading:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-.help{font-size:clamp(14px,1.05vw,17px);color:#cfc5ad;margin:0}
-.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;color:#b9ae95}
-.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;color:#d9cfb8}
+.help{font-size:clamp(14px,2vmin,32px);color:#cfc5ad;margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:clamp(13px,1.7vmin,26px);color:#b9ae95}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.4em 1em;cursor:pointer;font-size:inherit;color:#d9cfb8}
 .parent-on{background:#7a3f8f;color:#fff;border-color:#c79be0}
-.stagewrap{display:grid;place-items:center;height:100%}
-.stage{position:relative;aspect-ratio:1.05;width:min(100%,calc((100dvh - max(5vh,24px)) * 1.05))}
+.stagewrap{display:grid;place-items:center;height:100%;min-height:0;align-self:stretch}
+.stage{position:relative;aspect-ratio:1.05;width:100%}
 .tree{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bulb{animation:tw 2.6s ease-in-out infinite}
 .tile{position:absolute;width:9%;height:13%;padding:0;border:0;background:none;cursor:pointer;container-type:size;isolation:isolate;transition:transform .25s}
@@ -59,7 +60,7 @@ h1{font:700 clamp(34px,3.9vw,62px)/1.02 'Cormorant Garamond',serif;margin:0;colo
 .house{position:absolute;inset:0;display:flex;flex-direction:column}
 .roof{height:22%;margin:0 -7%;background:repeating-linear-gradient(90deg,#a9472a 0 11%,#d06d42 11% 20%);clip-path:polygon(0 100%,9% 0,91% 0,100% 100%);box-shadow:inset 0 -2cqh 0 rgba(0,0,0,.25)}
 .wall{flex:1;position:relative;background:var(--wall);border-radius:0 0 5cqw 5cqw;display:flex;flex-direction:column;align-items:center;box-shadow:inset -9cqw 0 0 rgba(80,40,10,.13),0 1.5cqh 0 rgba(0,0,0,.35)}
-.num{font:700 36cqw/1 'Cormorant Garamond',serif;color:#5b2d16;margin-top:3cqh}
+.num{font:700 min(36cqw,27cqh)/1 'Cormorant Garamond',serif;color:#5b2d16;margin-top:3cqh}
 .win{position:relative;width:64%;height:44%;margin-top:3cqh;background:#1d2a58;border:3.5cqw solid #f6e8c8;perspective:120cqw}
 .inside{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#fff4c8,#f6bb4b 72%,#d78a2a);color:#7a3b12}
 .inside svg{width:62%;height:62%}
@@ -81,26 +82,26 @@ h1{font:700 clamp(34px,3.9vw,62px)/1.02 'Cormorant Garamond',serif;margin:0;colo
 @keyframes shake{20%,60%{transform:translateX(-6%)}40%,80%{transform:translateX(6%)}}
 .star{width:14%;height:14.7%}
 .star svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.star .num{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:26cqw;color:#6b3a06;padding-top:6cqh}
+.star .num{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:min(26cqw,26cqh);color:#6b3a06;padding-top:6cqh}
 .star.locked{filter:brightness(.7)}
 .rays{transform-origin:50px 52px;animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .star.locked .rays{display:none}
 .star.locked .lock{display:none}
-.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(4,8,24,.72);padding:max(2vh,10px) max(2vw,10px)}
-.sheet{width:min(1240px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--card-ink);border-radius:22px;box-shadow:0 0 0 2px var(--gold),0 0 0 7px var(--card),0 0 0 8px var(--gold),0 30px 80px rgba(0,0,0,.6);transform-origin:var(--ox,50%) var(--oy,50%);animation:pop .45s cubic-bezier(.2,.8,.3,1.1);font-size:clamp(16px,1.35vw,21px)}
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(4,8,24,.72);padding:max(1.6vmin,10px)}
+.sheet{width:min(1800px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--card-ink);border-radius:22px;box-shadow:0 0 0 2px var(--gold),0 0 0 7px var(--card),0 0 0 8px var(--gold),0 30px 80px rgba(0,0,0,.6);transform-origin:var(--ox,50%) var(--oy,50%);animation:pop .45s cubic-bezier(.2,.8,.3,1.1);font-size:clamp(16px,calc(1.75vmin + .3vw),27px)}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .shead{position:sticky;top:0;z-index:2;background:linear-gradient(#13204a,#1c2c60);color:var(--cream);padding:16px clamp(18px,2.4vw,36px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .shead .t{flex:1 1 300px}
-.shead .dd{font:700 clamp(28px,3vw,46px)/1.05 'Cormorant Garamond',serif;color:var(--gold2)}
+.shead .dd{font:700 clamp(28px,4.6vmin,68px)/1.05 'Cormorant Garamond',serif;color:var(--gold2)}
 .shead .lit{color:#d9cfb8;font-size:.9em;margin-top:2px}
-.shead .mini{width:120px}
-.x{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;width:46px;height:46px;font-size:24px;cursor:pointer;flex:none}
+.shead .mini{width:clamp(90px,14vmin,200px)}
+.x{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;width:clamp(44px,6vmin,72px);height:clamp(44px,6vmin,72px);font-size:1.3em;cursor:pointer;flex:none}
 .sbody{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);padding:clamp(18px,2.4vw,34px) clamp(18px,2.4vw,36px)}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--tc);font-weight:800;font-size:.85em}
 .badge i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tc);color:var(--card)}
 .badge svg{width:18px;height:18px}
-.main h2{font:700 clamp(30px,3vw,48px)/1.08 'Cormorant Garamond',serif;margin:12px 0 10px;color:var(--card-ink)}
+.main h2{font:700 clamp(30px,5vmin,72px)/1.08 'Cormorant Garamond',serif;margin:12px 0 10px;color:var(--card-ink)}
 .content p{margin:.55em 0}
 .content h4{margin:1.1em 0 .2em;font-size:.82em;font-weight:800;color:var(--tc);letter-spacing:.02em}
 .content blockquote{margin:.8em 0;padding:.4em 0 .4em 18px;border-left:4px solid var(--gold);font:italic 500 1.32em/1.35 'Cormorant Garamond',serif}
@@ -138,8 +139,14 @@ h1{font:700 clamp(34px,3.9vw,62px)/1.02 'Cormorant Garamond',serif;margin:0;colo
 .toast{position:fixed;left:50%;bottom:max(4vh,20px);transform:translateX(-50%);z-index:30;background:var(--card);color:var(--card-ink);border-radius:999px;padding:12px 22px;font-weight:700;box-shadow:0 0 0 2px var(--gold),0 10px 40px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
 .spark{position:fixed;z-index:15;width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff,#ffd56a 50%,transparent 70%);pointer-events:none;animation:spark .9s ease-out forwards}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
-@media (max-aspect-ratio:1/1),(max-width:900px){.app::before{display:none}.app{grid-template-columns:1fr;align-items:start}.side{justify-content:flex-start}.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.wreath{width:180px}.stage{width:min(100%,calc((100dvh - 40px) * 1.05))}.sbody{grid-template-columns:1fr}}
-@media (max-width:560px){.stage{aspect-ratio:auto;width:100%}.tree{display:none}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px;padding-top:14px}.tile{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:.74}.star{grid-column:1/-1;width:44%!important;justify-self:center;aspect-ratio:1}.wreath{width:140px}.shead .mini{display:none}}
+@media (max-aspect-ratio:1/1),(max-width:900px){.app::before{display:none}.app{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:100%;align-items:start;padding-top:max(9vmin,64px)}.side{justify-content:flex-start}.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.wreath{width:180px}.sbody{grid-template-columns:1fr}}
+@media (max-width:560px){.pill span{display:none}.stage{aspect-ratio:auto;width:100%}.tree{display:none}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px;padding-top:14px}.tile{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:.74}.star{grid-column:1/-1;width:44%!important;justify-self:center;aspect-ratio:1}.wreath{width:140px}.shead .mini{display:none}}
+.ctrls{position:fixed;z-index:6;top:max(1.6vmin,10px,env(safe-area-inset-top,0px));right:max(1.6vmin,10px,env(safe-area-inset-right,0px));display:flex;gap:max(1.2vmin,8px)}
+.pill{display:inline-flex;align-items:center;gap:.5em;border-radius:999px;padding:.55em 1.05em;font-weight:800;font-size:clamp(14px,1.9vmin,30px);background:rgba(10,18,48,.78);border:1px solid rgba(242,195,91,.5);color:var(--gold2);cursor:pointer}
+.pill svg{width:1.3em;height:1.3em;flex:none}
+.pill.on{background:linear-gradient(#f7d27a,#e3a83c);color:#3a2408;border-color:transparent}
+.pill.wait{animation:pulse 1.6s ease-in-out infinite}
+.pill:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -171,6 +178,10 @@ h1{font:700 clamp(34px,3.9vw,62px)/1.02 'Cormorant Garamond',serif;margin:0;colo
 </svg>
 </div>
 
+<div class="ctrls">
+<button class="pill" id="mus" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4.5 20 2.5v13.2a3.2 3.2 0 1 1-2-3V6.8l-7 1.3v9.6a3.2 3.2 0 1 1-2-3z"/></svg><span>Musique</span></button>
+<button class="pill" id="fs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Plein écran</span></button>
+</div>
 <main class="app">
 <section class="side">
 <div class="top">
@@ -218,27 +229,27 @@ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"
 const TYPES={priere:['Prière en famille','var(--c-priere)'],evangile:['Parole de Dieu','var(--c-evangile)'],action:['Bonne action','var(--c-action)'],savoir:['Le saviez-vous ?','var(--c-savoir)'],chant:['Chant à écouter','var(--c-chant)']};
 
 const DAYS=[
-{d:'2026-11-29',lit:"1er dimanche de l'Avent",type:'evangile',title:'« Veillez ! »',body:`
+{d:'2026-11-29',lit:"1er dimanche de l'Avent",type:'evangile',title:'«&nbsp;Veillez !&nbsp;»',body:`
 <h4>L'histoire en clair</h4>
 <p>Jésus parle à ses amis, les disciples. Il leur raconte une petite histoire : un homme part en voyage. Il confie sa maison à ses serviteurs, donne à chacun un travail, et demande au gardien de la porte de rester éveillé. Personne ne sait quand le maître reviendra : le soir, à minuit, au chant du coq ou au matin.</p>
-<blockquote>« Ce que je vous dis là, je le dis à tous : veillez ! »<small>Évangile selon saint Marc, chapitre 13, verset 37</small></blockquote>
+<blockquote>«&nbsp;Ce que je vous dis là, je le dis à tous : veillez !&nbsp;»<small>Évangile selon saint Marc, chapitre 13, verset 37</small></blockquote>
 <h4>Ce que cela veut dire</h4>
-<p>Le maître de maison, c'est Jésus. Les chrétiens croient qu'il est venu une première fois il y a 2000 ans, à Noël, et qu'il reviendra un jour, à la fin des temps. « Veiller », ce n'est pas rester debout toute la nuit : c'est garder le cœur réveillé, attentif à Dieu et aux autres, au lieu de vivre en pilote automatique.</p>
+<p>Le maître de maison, c'est Jésus. Les chrétiens croient qu'il est venu une première fois il y a 2000 ans, à Noël, et qu'il reviendra un jour, à la fin des temps. «&nbsp;Veiller&nbsp;», ce n'est pas rester debout toute la nuit : c'est garder le cœur réveillé, attentif à Dieu et aux autres, au lieu de vivre en pilote automatique.</p>
 <h4>Pour en parler ensemble</h4>
-<p>Qu'est-ce qui nous « endort » dans la vie de tous les jours ? Qu'est-ce qui pourrait nous aider à être plus attentifs les uns aux autres pendant ces quatre semaines ?</p>`,
-guide:['On allume la première bougie',`<p>La <b>couronne de l'Avent</b> porte quatre bougies, une par dimanche jusqu'à Noël. Ce soir, réunissez-vous autour d'elle, éteignez les lumières et allumez la première bougie (violette).</p><p>Vous pouvez dire simplement : <i>« Seigneur Jésus, nous t'attendons. Aide-nous à préparer notre cœur pour Noël. »</i></p><p>Le dimanche est le jour où les catholiques se retrouvent à la <b>messe</b>. Si vous y allez, regardez la couleur du vêtement du prêtre : il est violet, la couleur de l'Avent.</p><p>Pas de couronne ? Quatre bougies sur une assiette avec quelques branches de sapin suffisent.</p>`],
+<p>Qu'est-ce qui nous «&nbsp;endort&nbsp;» dans la vie de tous les jours ? Qu'est-ce qui pourrait nous aider à être plus attentifs les uns aux autres pendant ces quatre semaines ?</p>`,
+guide:['On allume la première bougie',`<p>La <b>couronne de l'Avent</b> porte quatre bougies, une par dimanche jusqu'à Noël. Ce soir, réunissez-vous autour d'elle, éteignez les lumières et allumez la première bougie (violette).</p><p>Vous pouvez dire simplement : <i>«&nbsp;Seigneur Jésus, nous t'attendons. Aide-nous à préparer notre cœur pour Noël.&nbsp;»</i></p><p>Le dimanche est le jour où les catholiques se retrouvent à la <b>messe</b>. Si vous y allez, regardez la couleur du vêtement du prêtre : il est violet, la couleur de l'Avent.</p><p>Pas de couronne ? Quatre bougies sur une assiette avec quelques branches de sapin suffisent.</p>`],
 prov:['Calendo, le temps de Noël',`<p>En Provence, Noël s'appelle <b>Calendo</b>. Pour beaucoup de familles provençales, ce temps de fête ne commence pas le 24 décembre mais dès le début du mois, avec la Sainte-Barbe, et il se prolonge bien après Noël. Ce calendrier vous fera découvrir chaque jour une de ses coutumes.</p>`]},
 
 {d:'2026-11-30',lit:"Lundi de la 1re semaine · Saint André, apôtre",type:'savoir',title:"C'est quoi, l'Avent ?",body:`
-<p>Le mot <b>Avent</b> vient du latin <i>adventus</i>, qui veut dire « venue » ou « arrivée ». C'est la période d'environ quatre semaines avant Noël pendant laquelle les chrétiens se préparent à fêter la naissance de Jésus.</p>
+<p>Le mot <b>Avent</b> vient du latin <i>adventus</i>, qui veut dire «&nbsp;venue&nbsp;» ou «&nbsp;arrivée&nbsp;». C'est la période d'environ quatre semaines avant Noël pendant laquelle les chrétiens se préparent à fêter la naissance de Jésus.</p>
 <h4>Pourquoi se préparer ?</h4>
 <p>Imaginez qu'une personne très importante pour vous vienne habiter chez vous : vous rangeriez la maison, vous prépareriez sa chambre… L'Avent, c'est pareil, mais c'est notre cœur que l'on prépare.</p>
 <h4>Trois venues de Jésus</h4>
 <ul><li><b>Hier :</b> Jésus est né à Bethléem, il y a environ 2000 ans. C'est ce que l'on fête à Noël.</li><li><b>Aujourd'hui :</b> les chrétiens croient que Jésus vient dans leur vie quand ils prient, aiment et pardonnent.</li><li><b>Demain :</b> il reviendra à la fin des temps.</li></ul>
 <h4>Une nouvelle année</h4>
-<p>L'Avent est aussi le début de l'<b>année liturgique</b>, c'est-à-dire le calendrier des fêtes de l'Église. Chaque période a sa couleur : pendant l'Avent, c'est le <b>violet</b>, couleur de l'attente et de la conversion (« se convertir » veut dire « se tourner » vers Dieu).</p>`,
+<p>L'Avent est aussi le début de l'<b>année liturgique</b>, c'est-à-dire le calendrier des fêtes de l'Église. Chaque période a sa couleur : pendant l'Avent, c'est le <b>violet</b>, couleur de l'attente et de la conversion («&nbsp;se convertir&nbsp;» veut dire «&nbsp;se tourner&nbsp;» vers Dieu).</p>`,
 guide:['Un coin prière à la maison',`<p>Choisissez ensemble un petit endroit de la maison : une étagère, un coin de table, un meuble bas. Posez-y un tissu, une croix ou une image de Jésus ou de Marie, une bougie, une Bible si vous en avez une, et la couronne de l'Avent.</p><p>Ce sera le lieu de votre <b>rendez-vous du soir</b>. Un peu comme le coin des photos de famille : un endroit qui rappelle que Dieu fait partie de la maison.</p><p>Aujourd'hui, l'Église fête <b>saint André</b>, un pêcheur, frère de saint Pierre, et l'un des tout premiers à avoir suivi Jésus.</p>`],
-prov:['Les santons, des « petits saints »',`<p>Le mot <b>santon</b> vient du provençal <i>santoun</i>, « petit saint ». Pendant la Révolution française, les églises furent fermées et la messe de minuit interdite. Les familles installèrent alors de petites crèches chez elles.</p><p>À Marseille, à la fin du XVIIIᵉ siècle, on attribue à Jean-Louis Lagnel l'idée de mouler de petites figurines en argile, peintes à la main et bon marché : les santons étaient nés.</p>`]},
+prov:['Les santons, des «&nbsp;petits saints&nbsp;»',`<p>Le mot <b>santon</b> vient du provençal <i>santoun</i>, «&nbsp;petit saint&nbsp;». Pendant la Révolution française, les églises furent fermées et la messe de minuit interdite. Les familles installèrent alors de petites crèches chez elles.</p><p>À Marseille, à la fin du XVIIIᵉ siècle, on attribue à Jean-Louis Lagnel l'idée de mouler de petites figurines en argile, peintes à la main et bon marché : les santons étaient nés.</p>`]},
 
 {d:'2026-12-01',lit:"Mardi de la 1re semaine · Saint Charles de Foucauld",type:'priere',title:'Le bénédicité',body:`
 <p>Le <b>bénédicité</b> est une courte prière que l'on dit avant de manger, pour remercier Dieu.</p>
@@ -248,44 +259,44 @@ et ceux qui l'ont préparé,
 et donne du pain à ceux qui n'en ont pas.
 Amen.</div>
 <h4>Les mots expliqués</h4>
-<ul><li><b>Bénédicité</b> est un mot latin qui veut dire « bénissez ».</li><li><b>Bénir</b>, c'est « dire du bien ». Quand on demande à Dieu de bénir, on lui demande de veiller sur nous avec amour.</li><li><b>Amen</b> est un mot hébreu qui signifie « oui, c'est vrai, j'y crois ». On le dit à la fin des prières.</li></ul>
+<ul><li><b>Bénédicité</b> est un mot latin qui veut dire «&nbsp;bénissez&nbsp;».</li><li><b>Bénir</b>, c'est «&nbsp;dire du bien&nbsp;». Quand on demande à Dieu de bénir, on lui demande de veiller sur nous avec amour.</li><li><b>Amen</b> est un mot hébreu qui signifie «&nbsp;oui, c'est vrai, j'y crois&nbsp;». On le dit à la fin des prières.</li></ul>
 <h4>Comment faire</h4>
 <p>Avant le repas, tout le monde est à table. On fait le signe de croix, une personne dit la prière (ou tout le monde ensemble), puis on refait le signe de croix. On remercie pour la nourriture, et on n'oublie pas ceux qui ont faim.</p>`,
-guide:['Le rendez-vous du soir',`<p>Choisissez un moment fixe, par exemple après le dîner, pour une dizaine de minutes ensemble au coin prière :</p><ul><li>un <b>signe de croix</b> pour commencer ;</li><li>on allume la ou les bougies de la couronne ;</li><li>on ouvre la case du jour ;</li><li>une minute de silence ;</li><li>chacun dit un « merci » pour sa journée ;</li><li>un <b>Notre Père</b> ensemble (nous l'apprendrons le 5 décembre) ;</li><li>un signe de croix pour finir.</li></ul><p>Pas besoin d'être parfait : Dieu aime qu'on vienne comme on est.</p>`],
+guide:['Le rendez-vous du soir',`<p>Choisissez un moment fixe, par exemple après le dîner, pour une dizaine de minutes ensemble au coin prière :</p><ul><li>un <b>signe de croix</b> pour commencer ;</li><li>on allume la ou les bougies de la couronne ;</li><li>on ouvre la case du jour ;</li><li>une minute de silence ;</li><li>chacun dit un «&nbsp;merci&nbsp;» pour sa journée ;</li><li>un <b>Notre Père</b> ensemble (nous l'apprendrons le 5 décembre) ;</li><li>un signe de croix pour finir.</li></ul><p>Pas besoin d'être parfait : Dieu aime qu'on vienne comme on est.</p>`],
 prov:['La foire aux santons',`<p>Depuis 1803, Marseille organise chaque année une <b>foire aux santons</b>, la plus ancienne de Provence. Elle s'ouvre fin novembre : des dizaines de santonniers y présentent leurs figurines, et les familles viennent y compléter leur crèche, un personnage après l'autre, année après année.</p>`]},
 
 {d:'2026-12-02',lit:"Mercredi de la 1re semaine",type:'action',title:'Une lettre pour quelqu’un qui est seul',body:`
 <p>Aujourd'hui, écrivez ensemble une carte ou une lettre à une personne âgée ou seule : un grand-parent, une voisine, un ancien de la famille. Quelques mots, un dessin, des nouvelles de la famille.</p>
-<blockquote>« Chaque fois que vous l'avez fait à l'un de ces plus petits de mes frères, c'est à moi que vous l'avez fait. »<small>Évangile selon saint Matthieu, chapitre 25, verset 40</small></blockquote>
+<blockquote>«&nbsp;Chaque fois que vous l'avez fait à l'un de ces plus petits de mes frères, c'est à moi que vous l'avez fait.&nbsp;»<small>Évangile selon saint Matthieu, chapitre 25, verset 40</small></blockquote>
 <h4>Pourquoi ?</h4>
 <p>Pendant l'Avent, on se prépare à accueillir Jésus. Or Jésus a dit qu'on le rencontre dans les autres, surtout ceux que l'on oublie. Une lettre reçue en décembre, quand on est seul, peut illuminer toute une semaine.</p>`,
-guide:['Le signe de croix',`<p>C'est le geste par lequel les catholiques commencent et terminent leurs prières. On le fait avec la main droite :</p><ul><li>on touche le <b>front</b> : « Au nom du Père,</li><li>la <b>poitrine</b> : et du Fils,</li><li>l'<b>épaule gauche</b> puis l'<b>épaule droite</b> : et du Saint-Esprit.</li><li>« Amen. »</li></ul><p>Ce geste dit deux choses : que Dieu est un seul Dieu en trois personnes (le Père, le Fils Jésus et l'Esprit Saint, c'est ce qu'on appelle la <b>Trinité</b>), et que la croix de Jésus est le signe de son amour pour nous.</p>`],
+guide:['Le signe de croix',`<p>C'est le geste par lequel les catholiques commencent et terminent leurs prières. On le fait avec la main droite :</p><ul><li>on touche le <b>front</b> : «&nbsp;Au nom du Père,</li><li>la <b>poitrine</b> : et du Fils,</li><li>l'<b>épaule gauche</b> puis l'<b>épaule droite</b> : et du Saint-Esprit.</li><li>«&nbsp;Amen.&nbsp;»</li></ul><p>Ce geste dit deux choses : que Dieu est un seul Dieu en trois personnes (le Père, le Fils Jésus et l'Esprit Saint, c'est ce qu'on appelle la <b>Trinité</b>), et que la croix de Jésus est le signe de son amour pour nous.</p>`],
 prov:['La crèche provençale',`<p>La crèche provençale ne montre pas seulement l'étable de Bethléem : elle met en scène tout un <b>village de Provence</b>, avec ses collines en papier rocher, son mas, son moulin, son puits, son pont et sa rivière en papier d'argent.</p><p>Autour de l'Enfant Jésus arrivent les habitants avec leurs métiers : le boulanger, la poissonnière, le meunier, le berger… Chacun vient comme il est, avec ce qu'il a.</p>`]},
 
-{d:'2026-12-03',lit:"Jeudi de la 1re semaine · Saint François Xavier",type:'chant',title:'« Venez, divin Messie »',yt:'Venez divin Messie chant Avent',body:`
+{d:'2026-12-03',lit:"Jeudi de la 1re semaine · Saint François Xavier",type:'chant',title:'«&nbsp;Venez, divin Messie&nbsp;»',yt:'Venez divin Messie chant Avent',body:`
 <p>C'est l'un des chants de l'Avent les plus connus en France. Ses paroles ont été écrites au XVIIIᵉ siècle par l'abbé Simon-Joseph Pellegrin, sur un air de noël plus ancien.</p>
 <div class="prayer">Venez, divin Messie,
 sauvez nos jours infortunés ;
 venez, source de vie,
 venez, venez, venez !</div>
 <h4>Les mots expliqués</h4>
-<ul><li><b>Messie</b> vient d'un mot hébreu qui veut dire « celui qui a reçu l'onction », c'est-à-dire celui que Dieu a choisi et envoyé. En grec, on dit <b>Christ</b>. « Jésus-Christ » veut donc dire « Jésus le Messie ».</li><li><b>Infortunés</b> veut dire « malheureux ».</li></ul>
+<ul><li><b>Messie</b> vient d'un mot hébreu qui veut dire «&nbsp;celui qui a reçu l'onction&nbsp;», c'est-à-dire celui que Dieu a choisi et envoyé. En grec, on dit <b>Christ</b>. «&nbsp;Jésus-Christ&nbsp;» veut donc dire «&nbsp;Jésus le Messie&nbsp;».</li><li><b>Infortunés</b> veut dire «&nbsp;malheureux&nbsp;».</li></ul>
 <p>Écoutez-le une fois ensemble, puis essayez de chanter le refrain : il revient plusieurs fois.</p>`,
-guide:["Lire l'Évangile du jour",`<p>Chaque jour, l'Église propose un passage de la Bible à lire. Les <b>Évangiles</b> sont les quatre livres qui racontent la vie de Jésus : Matthieu, Marc, Luc et Jean.</p><p><b>Lire une référence :</b> « Mt 15, 29-37 » veut dire : Évangile selon saint <b>Matthieu</b>, chapitre <b>15</b>, versets <b>29 à 37</b>.</p><p>Le lien « Lectures du jour » ci-dessous vous donne le texte. Lisez-le lentement, à voix haute, puis chacun dit le mot ou la phrase qui l'a touché. Pas de bonne ou de mauvaise réponse.</p>`],
+guide:["Lire l'Évangile du jour",`<p>Chaque jour, l'Église propose un passage de la Bible à lire. Les <b>Évangiles</b> sont les quatre livres qui racontent la vie de Jésus : Matthieu, Marc, Luc et Jean.</p><p><b>Lire une référence :</b> «&nbsp;Mt 15, 29-37&nbsp;» veut dire : Évangile selon saint <b>Matthieu</b>, chapitre <b>15</b>, versets <b>29 à 37</b>.</p><p>Le lien «&nbsp;Lectures du jour&nbsp;» ci-dessous vous donne le texte. Lisez-le lentement, à voix haute, puis chacun dit le mot ou la phrase qui l'a touché. Pas de bonne ou de mauvaise réponse.</p>`],
 prov:['Le Ravi',`<p>Dans toutes les crèches provençales, on trouve <b>le Ravi</b> : un personnage aux bras levés vers le ciel, le visage émerveillé. Il n'apporte aucun cadeau, seulement sa joie et son étonnement devant l'Enfant.</p><p>On dit souvent qu'il est le santon le plus important, car il montre la meilleure façon d'arriver à Noël : le cœur simple et ouvert.</p>`]},
 
 {d:'2026-12-04',lit:"Vendredi de la 1re semaine · Sainte Barbe",type:'savoir',title:"La couronne de l'Avent",body:`
 <h4>D'où vient-elle ?</h4>
-<p>En 1839, à Hambourg, en Allemagne, un pasteur nommé Johann Hinrich Wichern s'occupait d'enfants pauvres. Ils lui demandaient sans cesse : « C'est quand, Noël ? » Il fixa alors des bougies sur une grande roue de charrette : une petite par jour de semaine, une grande chaque dimanche. Plus tard, on n'a gardé que les quatre bougies des dimanches.</p>
+<p>En 1839, à Hambourg, en Allemagne, un pasteur nommé Johann Hinrich Wichern s'occupait d'enfants pauvres. Ils lui demandaient sans cesse : «&nbsp;C'est quand, Noël ?&nbsp;» Il fixa alors des bougies sur une grande roue de charrette : une petite par jour de semaine, une grande chaque dimanche. Plus tard, on n'a gardé que les quatre bougies des dimanches.</p>
 <h4>Que signifie-t-elle ?</h4>
-<ul><li>Le <b>cercle</b> n'a ni début ni fin : il rappelle que l'amour de Dieu est éternel.</li><li>Les <b>branches vertes</b> restent vertes même en hiver : c'est le signe de la vie et de l'espérance.</li><li>La <b>lumière qui grandit</b> chaque dimanche annonce Jésus, que la Bible appelle « la lumière du monde ». En décembre, les nuits sont les plus longues de l'année : la lumière de la couronne grandit quand même.</li></ul>
+<ul><li>Le <b>cercle</b> n'a ni début ni fin : il rappelle que l'amour de Dieu est éternel.</li><li>Les <b>branches vertes</b> restent vertes même en hiver : c'est le signe de la vie et de l'espérance.</li><li>La <b>lumière qui grandit</b> chaque dimanche annonce Jésus, que la Bible appelle «&nbsp;la lumière du monde&nbsp;». En décembre, les nuits sont les plus longues de l'année : la lumière de la couronne grandit quand même.</li></ul>
 <h4>Les couleurs</h4>
 <p>Trois bougies sont <b>violettes</b>, couleur de l'attente. La troisième, allumée le 13 décembre, est souvent <b>rose</b>, couleur de la joie, car Noël approche.</p>`,
-guide:['Deux minutes de silence',`<p>Prier, ce n'est pas seulement parler à Dieu : c'est aussi l'écouter. Dans la Bible, le prophète Élie cherche Dieu dans la tempête, le tremblement de terre et le feu, mais il le reconnaît dans « le murmure d'une brise légère ».</p><p>Ce soir, au coin prière, réglez un minuteur sur deux minutes. Fermez les yeux, respirez doucement, et dites seulement dans votre cœur le nom de « Jésus ». Deux minutes, c'est long la première fois… et de plus en plus court ensuite.</p>`],
+guide:['Deux minutes de silence',`<p>Prier, ce n'est pas seulement parler à Dieu : c'est aussi l'écouter. Dans la Bible, le prophète Élie cherche Dieu dans la tempête, le tremblement de terre et le feu, mais il le reconnaît dans «&nbsp;le murmure d'une brise légère&nbsp;».</p><p>Ce soir, au coin prière, réglez un minuteur sur deux minutes. Fermez les yeux, respirez doucement, et dites seulement dans votre cœur le nom de «&nbsp;Jésus&nbsp;». Deux minutes, c'est long la première fois… et de plus en plus court ensuite.</p>`],
 prov:['Le blé de la Sainte-Barbe',`<p>Le 4 décembre, fête de <b>sainte Barbe</b>, une jeune chrétienne martyre des premiers siècles et patronne des pompiers, beaucoup de familles provençales sèment des grains de blé ou de lentilles sur du coton humide, dans trois petites coupelles (trois, comme la Trinité).</p><p>Si le blé est bien vert et bien droit à Noël, on dit que l'année sera bonne. Les coupelles, ornées d'un ruban, sont ensuite posées sur la table du 24 décembre, puis dans la crèche.</p>`]},
 
 {d:'2026-12-05',lit:"Samedi de la 1re semaine",type:'priere',title:'Le Notre Père',body:`
-<p>C'est la prière que <b>Jésus lui-même</b> a apprise à ses disciples quand ils lui ont demandé : « Seigneur, apprends-nous à prier. » Tous les chrétiens du monde la connaissent.</p>
+<p>C'est la prière que <b>Jésus lui-même</b> a apprise à ses disciples quand ils lui ont demandé : «&nbsp;Seigneur, apprends-nous à prier.&nbsp;» Tous les chrétiens du monde la connaissent.</p>
 <div class="prayer">Notre Père, qui es aux cieux,
 que ton nom soit sanctifié,
 que ton règne vienne,
@@ -297,26 +308,26 @@ Et ne nous laisse pas entrer en tentation,
 mais délivre-nous du Mal.
 Amen.</div>
 <h4>Les mots expliqués</h4>
-<ul><li><b>Notre</b> et pas « mon » : on prie ensemble, en famille avec tous les chrétiens.</li><li><b>Père :</b> Jésus appelait Dieu « Abba », qui veut dire « papa ».</li><li><b>Sanctifié :</b> que ton nom soit respecté comme saint.</li><li><b>Ton règne :</b> un monde où règnent la paix, la justice et l'amour.</li><li><b>Notre pain :</b> tout ce dont nous avons besoin pour vivre.</li><li><b>Offenses :</b> le mal que nous avons fait. <b>Tentation :</b> l'envie de faire le mal.</li></ul>`,
+<ul><li><b>Notre</b> et pas «&nbsp;mon&nbsp;» : on prie ensemble, en famille avec tous les chrétiens.</li><li><b>Père :</b> Jésus appelait Dieu «&nbsp;Abba&nbsp;», qui veut dire «&nbsp;papa&nbsp;».</li><li><b>Sanctifié :</b> que ton nom soit respecté comme saint.</li><li><b>Ton règne :</b> un monde où règnent la paix, la justice et l'amour.</li><li><b>Notre pain :</b> tout ce dont nous avons besoin pour vivre.</li><li><b>Offenses :</b> le mal que nous avons fait. <b>Tentation :</b> l'envie de faire le mal.</li></ul>`,
 guide:['Préparer la messe de demain',`<p>La messe est le grand rendez-vous des catholiques le dimanche. Elle se déroule en quatre temps :</p><ul><li><b>L'accueil :</b> on chante, et on demande pardon à Dieu.</li><li><b>La Parole :</b> on écoute des lectures de la Bible et l'Évangile, puis le prêtre les explique : c'est l'<b>homélie</b>.</li><li><b>L'Eucharistie :</b> le prêtre prononce les paroles de Jésus sur le pain et le vin. Les catholiques croient que Jésus est alors réellement présent. Ceux qui ont fait leur première communion vont communier ; les autres peuvent s'avancer les bras croisés sur la poitrine pour recevoir une bénédiction.</li><li><b>L'envoi :</b> on repart pour vivre de ce qu'on a reçu.</li></ul><p>Les horaires des messes près de chez vous sont sur le site messes.info.</p>`],
 prov:['Le tambourinaire',`<p>Dans la crèche, c'est souvent lui qui ouvre la marche des villageois : le <b>tambourinaire</b> joue en même temps du <b>galoubet</b>, une petite flûte à trois trous tenue d'une seule main, et du <b>tambourin</b>, un long tambour qu'il frappe de l'autre main. Sa musique accompagne encore aujourd'hui les fêtes et les processions de Provence.</p>`]},
 
 {d:'2026-12-06',lit:"2e dimanche de l'Avent · Saint Nicolas",type:'evangile',title:'Jean le Baptiste prépare le chemin',body:`
 <h4>L'histoire en clair</h4>
-<p>Avant que Jésus ne commence à parler aux foules, un homme nommé <b>Jean</b> vit dans le désert. Il porte un vêtement en poil de chameau et se nourrit de sauterelles et de miel sauvage. Il appelle les gens à changer de vie et les plonge dans l'eau du fleuve Jourdain : on l'appelle Jean le Baptiste. Il annonce : « Quelqu'un de plus fort que moi vient après moi. »</p>
-<blockquote>« Préparez le chemin du Seigneur, rendez droits ses sentiers. »<small>Évangile selon saint Marc, chapitre 1, verset 3</small></blockquote>
+<p>Avant que Jésus ne commence à parler aux foules, un homme nommé <b>Jean</b> vit dans le désert. Il porte un vêtement en poil de chameau et se nourrit de sauterelles et de miel sauvage. Il appelle les gens à changer de vie et les plonge dans l'eau du fleuve Jourdain : on l'appelle Jean le Baptiste. Il annonce : «&nbsp;Quelqu'un de plus fort que moi vient après moi.&nbsp;»</p>
+<blockquote>«&nbsp;Préparez le chemin du Seigneur, rendez droits ses sentiers.&nbsp;»<small>Évangile selon saint Marc, chapitre 1, verset 3</small></blockquote>
 <h4>Ce que cela veut dire</h4>
-<p>Jean est le cousin de Jésus. Son rôle est de préparer les cœurs. « Rendre droit le chemin », c'est enlever ce qui empêche Dieu d'arriver jusqu'à nous : la rancune, l'égoïsme, les mensonges.</p>
+<p>Jean est le cousin de Jésus. Son rôle est de préparer les cœurs. «&nbsp;Rendre droit le chemin&nbsp;», c'est enlever ce qui empêche Dieu d'arriver jusqu'à nous : la rancune, l'égoïsme, les mensonges.</p>
 <p>Le <b>baptême</b> donné par Jean, c'est être plongé dans l'eau : un signe qu'on veut commencer une vie nouvelle.</p>
 <h4>Pour en parler ensemble</h4>
-<p>Quel « obstacle » pourrais-je enlever de mon chemin cette semaine ?</p>`,
-guide:['La deuxième bougie',`<p>Ce soir, allumez deux bougies de la couronne. Vous pouvez prier : <i>« Seigneur, aide-nous à préparer ton chemin dans notre famille. »</i></p><p>Aujourd'hui, c'est aussi la <b>Saint-Nicolas</b>. Nicolas était évêque de Myre, dans l'actuelle Turquie, au IVᵉ siècle. On raconte qu'il donnait en secret de l'or aux familles pauvres. Sa légende a voyagé jusqu'en Amérique, où « saint Nicolas » est devenu… <b>Santa Claus</b>, le Père Noël.</p>`],
+<p>Quel «&nbsp;obstacle&nbsp;» pourrais-je enlever de mon chemin cette semaine ?</p>`,
+guide:['La deuxième bougie',`<p>Ce soir, allumez deux bougies de la couronne. Vous pouvez prier : <i>«&nbsp;Seigneur, aide-nous à préparer ton chemin dans notre famille.&nbsp;»</i></p><p>Aujourd'hui, c'est aussi la <b>Saint-Nicolas</b>. Nicolas était évêque de Myre, dans l'actuelle Turquie, au IVᵉ siècle. On raconte qu'il donnait en secret de l'or aux familles pauvres. Sa légende a voyagé jusqu'en Amérique, où «&nbsp;saint Nicolas&nbsp;» est devenu… <b>Santa Claus</b>, le Père Noël.</p>`],
 prov:['La Pastorale',`<p>En Provence, pendant la période de Noël, on joue la <b>Pastorale</b> : une pièce de théâtre qui raconte la naissance de Jésus comme si elle avait eu lieu dans un village provençal. La plus célèbre, celle d'Antoine Maurel, date de 1844 et se joue encore à Marseille.</p><p>Les bergers, le meunier, le rémouleur ou la poissonnière y prennent la parole avec beaucoup d'humour avant d'arriver, tous ensemble, devant la crèche.</p>`]},
 
 {d:'2026-12-07',lit:"Lundi de la 2e semaine · Saint Ambroise",type:'action',title:'Donner quelque chose que l’on aime',body:`
 <p>Aujourd'hui, chacun choisit dans ses affaires un objet en bon état pour le donner : un jouet, un livre, un vêtement chaud. Le défi est de choisir non pas ce dont on ne veut plus, mais quelque chose que l'on aime encore un peu.</p>
 <p>Vous pouvez le déposer au Secours catholique, chez Emmaüs, à votre paroisse ou dans une association de votre quartier.</p>
-<blockquote>« Il y a plus de bonheur à donner qu'à recevoir. »<small>Livre des Actes des Apôtres, chapitre 20, verset 35</small></blockquote>
+<blockquote>«&nbsp;Il y a plus de bonheur à donner qu'à recevoir.&nbsp;»<small>Livre des Actes des Apôtres, chapitre 20, verset 35</small></blockquote>
 <h4>Pourquoi ?</h4>
 <p>À Noël, Dieu fait le plus grand des cadeaux : il se donne lui-même en Jésus. Donner un peu de ce qui nous est cher, c'est lui ressembler.</p>`,
 guide:["Un petit effort pour l'Avent",`<p>L'Avent est un temps de <b>conversion</b> : se tourner davantage vers Dieu et vers les autres. Ce n'est pas aussi strict que le Carême avant Pâques, mais la tradition propose un petit effort pour faire de la place dans sa vie.</p><p>Choisissez ensemble un effort de famille jusqu'à Noël : moins d'écrans le soir, ne pas se plaindre, ranger sans qu'on le demande… Le temps gagné peut être donné aux autres ou à la prière. Le but n'est pas de souffrir, mais de libérer de la place pour l'essentiel.</p>`],
@@ -326,14 +337,14 @@ prov:['Le berger',`<p>Dans l'Évangile, ce sont des <b>bergers</b> qui apprennen
 <h4>Attention au piège !</h4>
 <p>Beaucoup de gens pensent que cette fête parle de la naissance de Jésus. En réalité, elle parle de <b>Marie</b>, sa mère.</p>
 <h4>Ce que croit l'Église</h4>
-<p>Dès le tout premier instant de sa vie, dans le ventre de sa mère (sainte Anne), Marie a été préservée du <b>péché originel</b>. Le péché originel, c'est comme une blessure que tout être humain porte en naissant : une tendance à s'éloigner de Dieu, à penser « moi d'abord ». La Bible l'explique avec le récit d'Adam et Ève.</p>
-<p>Dieu a préparé Marie à devenir la mère de Jésus en lui donnant un cœur entièrement libre pour dire « oui ». « Immaculée » veut dire « sans tache », et « conception » désigne le début de sa vie.</p>
+<p>Dès le tout premier instant de sa vie, dans le ventre de sa mère (sainte Anne), Marie a été préservée du <b>péché originel</b>. Le péché originel, c'est comme une blessure que tout être humain porte en naissant : une tendance à s'éloigner de Dieu, à penser «&nbsp;moi d'abord&nbsp;». La Bible l'explique avec le récit d'Adam et Ève.</p>
+<p>Dieu a préparé Marie à devenir la mère de Jésus en lui donnant un cœur entièrement libre pour dire «&nbsp;oui&nbsp;». «&nbsp;Immaculée&nbsp;» veut dire «&nbsp;sans tache&nbsp;», et «&nbsp;conception&nbsp;» désigne le début de sa vie.</p>
 <h4>Un peu d'histoire</h4>
-<p>Le pape Pie IX a proclamé cette vérité de foi en 1854. Quatre ans plus tard, à Lourdes, la « Dame » qui apparaissait à la jeune Bernadette lui a dit : « Je suis l'Immaculée Conception. »</p>
+<p>Le pape Pie IX a proclamé cette vérité de foi en 1854. Quatre ans plus tard, à Lourdes, la «&nbsp;Dame&nbsp;» qui apparaissait à la jeune Bernadette lui a dit : «&nbsp;Je suis l'Immaculée Conception.&nbsp;»</p>
 <h4>Bon à savoir</h4>
 <p>Les catholiques n'<b>adorent</b> pas Marie : on n'adore que Dieu. Mais ils l'<b>aiment</b> et lui demandent de prier pour eux, comme on demanderait de l'aide à une maman.</p>`,
-guide:['Une grande fête de Marie',`<p>C'est une des plus grandes fêtes de Marie : de nombreuses paroisses célèbrent une messe ce soir. C'est l'occasion d'y aller en semaine pour la première fois.</p><p>À Lyon, depuis 1852, on pose des lumignons aux fenêtres le 8 décembre en l'honneur de Marie : c'est l'origine de la Fête des Lumières.</p><p>Ce soir, vous pouvez dire cette courte prière : <i>« Ô Marie, conçue sans péché, priez pour nous qui avons recours à vous. »</i></p>`],
-prov:['Les noëls de Saboly',`<p>Au XVIIᵉ siècle, à Avignon, l'organiste <b>Nicolas Saboly</b> a composé des dizaines de chants de Noël en provençal. Ces « noëls » racontent la naissance de Jésus avec les mots et les personnages de la Provence. Certains sont encore chantés aujourd'hui pendant la messe de minuit dans les villages provençaux.</p>`]},
+guide:['Une grande fête de Marie',`<p>C'est une des plus grandes fêtes de Marie : de nombreuses paroisses célèbrent une messe ce soir. C'est l'occasion d'y aller en semaine pour la première fois.</p><p>À Lyon, depuis 1852, on pose des lumignons aux fenêtres le 8 décembre en l'honneur de Marie : c'est l'origine de la Fête des Lumières.</p><p>Ce soir, vous pouvez dire cette courte prière : <i>«&nbsp;Ô Marie, conçue sans péché, priez pour nous qui avons recours à vous.&nbsp;»</i></p>`],
+prov:['Les noëls de Saboly',`<p>Au XVIIᵉ siècle, à Avignon, l'organiste <b>Nicolas Saboly</b> a composé des dizaines de chants de Noël en provençal. Ces «&nbsp;noëls&nbsp;» racontent la naissance de Jésus avec les mots et les personnages de la Provence. Certains sont encore chantés aujourd'hui pendant la messe de minuit dans les villages provençaux.</p>`]},
 
 {d:'2026-12-09',lit:"Mercredi de la 2e semaine · Saint Juan Diego",type:'priere',title:'Je vous salue, Marie',body:`
 <p>Après le Notre Père, c'est la prière la plus connue des catholiques.</p>
@@ -349,14 +360,14 @@ Amen.</div>
 <p>La première partie vient directement de la Bible : ce sont les mots de l'ange Gabriel quand il annonce à Marie qu'elle sera la mère de Jésus, puis ceux de sa cousine Élisabeth. La seconde partie est une demande : que Marie prie pour nous.</p>
 <h4>Les mots expliqués</h4>
 <ul><li><b>Pleine de grâce :</b> remplie de l'amour de Dieu.</li><li><b>Entrailles :</b> le ventre de Marie, où Jésus a grandi.</li><li><b>Pécheurs :</b> ceux qui font parfois le mal, c'est-à-dire nous tous.</li><li><b>À l'heure de notre mort :</b> on demande à Marie de rester près de nous jusqu'au bout de notre vie.</li></ul>`,
-guide:['Une dizaine de chapelet',`<p>Le <b>chapelet</b> est un collier de perles qui aide à prier en comptant. Une « dizaine », c'est :</p><ul><li>un <b>Notre Père</b> ;</li><li>dix <b>Je vous salue Marie</b> ;</li><li>un <b>Gloire au Père</b> : <i>« Gloire au Père, et au Fils, et au Saint-Esprit, comme il était au commencement, maintenant et toujours, pour les siècles des siècles. Amen. »</i></li></ul><p>Pendant ce temps, on pense à une scène de la vie de Jésus. Ce soir, imaginez l'ange Gabriel qui vient chez Marie. Pas de chapelet ? On compte sur ses doigts.</p>`],
-prov:['Le meunier',`<p>Sur la colline de la crèche, on installe souvent un <b>moulin à vent</b>, et le meunier descend vers l'étable avec son sac de farine sur l'épaule. La farine sert à faire le pain, et ce n'est pas un hasard : en hébreu, Bethléem, le village où Jésus est né, signifie « la maison du pain ».</p>`]},
+guide:['Une dizaine de chapelet',`<p>Le <b>chapelet</b> est un collier de perles qui aide à prier en comptant. Une «&nbsp;dizaine&nbsp;», c'est :</p><ul><li>un <b>Notre Père</b> ;</li><li>dix <b>Je vous salue Marie</b> ;</li><li>un <b>Gloire au Père</b> : <i>«&nbsp;Gloire au Père, et au Fils, et au Saint-Esprit, comme il était au commencement, maintenant et toujours, pour les siècles des siècles. Amen.&nbsp;»</i></li></ul><p>Pendant ce temps, on pense à une scène de la vie de Jésus. Ce soir, imaginez l'ange Gabriel qui vient chez Marie. Pas de chapelet ? On compte sur ses doigts.</p>`],
+prov:['Le meunier',`<p>Sur la colline de la crèche, on installe souvent un <b>moulin à vent</b>, et le meunier descend vers l'étable avec son sac de farine sur l'épaule. La farine sert à faire le pain, et ce n'est pas un hasard : en hébreu, Bethléem, le village où Jésus est né, signifie «&nbsp;la maison du pain&nbsp;».</p>`]},
 
-{d:'2026-12-10',lit:"Jeudi de la 2e semaine",type:'chant',title:'« Ô viens, ô viens, Emmanuel »',yt:'Ô viens ô viens Emmanuel chant',body:`
-<p>Ce chant très ancien vient d'un hymne latin, <i>Veni, veni, Emmanuel</i>. Ses couplets reprennent les grandes prières en « Ô » que l'Église chante juste avant Noël (nous les découvrirons le 17 décembre). Sa mélodie lente et un peu mystérieuse dit bien l'attente.</p>
-<h4>Que veut dire « Emmanuel » ?</h4>
-<p><b>Emmanuel</b> est un mot hébreu qui signifie <b>« Dieu avec nous »</b>. Sept siècles avant Jésus, le prophète Isaïe avait annoncé qu'une jeune femme mettrait au monde un fils qu'on appellerait Emmanuel. Les chrétiens voient en Jésus l'accomplissement de cette promesse : à Noël, Dieu vient vivre avec nous.</p>
-<p>En l'écoutant, remarquez comme le refrain passe de l'attente à la joie : « Réjouis-toi ! »</p>`,
+{d:'2026-12-10',lit:"Jeudi de la 2e semaine",type:'chant',title:'«&nbsp;Ô viens, ô viens, Emmanuel&nbsp;»',yt:'Ô viens ô viens Emmanuel chant',body:`
+<p>Ce chant très ancien vient d'un hymne latin, <i>Veni, veni, Emmanuel</i>. Ses couplets reprennent les grandes prières en «&nbsp;Ô&nbsp;» que l'Église chante juste avant Noël (nous les découvrirons le 17 décembre). Sa mélodie lente et un peu mystérieuse dit bien l'attente.</p>
+<h4>Que veut dire «&nbsp;Emmanuel&nbsp;» ?</h4>
+<p><b>Emmanuel</b> est un mot hébreu qui signifie <b>«&nbsp;Dieu avec nous&nbsp;»</b>. Sept siècles avant Jésus, le prophète Isaïe avait annoncé qu'une jeune femme mettrait au monde un fils qu'on appellerait Emmanuel. Les chrétiens voient en Jésus l'accomplissement de cette promesse : à Noël, Dieu vient vivre avec nous.</p>
+<p>En l'écoutant, remarquez comme le refrain passe de l'attente à la joie : «&nbsp;Réjouis-toi !&nbsp;»</p>`,
 guide:['Partager : la tirelire de l’Avent',`<p>La tradition chrétienne repose sur trois piliers : la <b>prière</b> (parler à Dieu), le <b>partage</b> (donner aux autres) et la <b>conversion</b> (changer son cœur).</p><p>Aujourd'hui, installez une boîte ou un bocal près du coin prière. Jusqu'à Noël, chacun peut y glisser quelques pièces, une partie de son argent de poche ou le prix d'une petite dépense évitée. À Noël, vous choisirez ensemble à qui donner cet argent : une association, la paroisse, une famille dans le besoin.</p>`],
 prov:["L'Arlésienne",`<p>Avec sa coiffe, son châle de dentelle et sa longue robe, la <b>femme d'Arles</b> est un santon élégant de la crèche. Elle a aussi donné son nom à une pièce d'Alphonse Daudet, <i>L'Arlésienne</i>, mise en musique par Georges Bizet. On y entend un air provençal traditionnel de Noël : <b>La Marche des Rois</b>, qui raconte l'arrivée des rois mages.</p>`]},
 
@@ -364,33 +375,33 @@ prov:["L'Arlésienne",`<p>Avec sa coiffe, son châle de dentelle et sa longue ro
 <p>Pensez à toutes ces personnes qui nous rendent service sans qu'on les remercie : le facteur, le gardien, l'agent d'entretien de l'école, la boulangère, le chauffeur de bus, un professeur.</p>
 <p>Aujourd'hui, choisissez-en une ou deux et dites-leur merci, avec un mot, un dessin ou simplement un grand sourire et quelques paroles sincères.</p>
 <h4>Une histoire de l'Évangile</h4>
-<p>Un jour, Jésus guérit dix lépreux. Un seul revient pour le remercier. Jésus demande : « Les neuf autres, où sont-ils ? » (Évangile selon saint Luc, chapitre 17). La reconnaissance est une forme de prière : elle ouvre les yeux sur tout le bien que l'on reçoit.</p>`,
+<p>Un jour, Jésus guérit dix lépreux. Un seul revient pour le remercier. Jésus demande : «&nbsp;Les neuf autres, où sont-ils ?&nbsp;» (Évangile selon saint Luc, chapitre 17). La reconnaissance est une forme de prière : elle ouvre les yeux sur tout le bien que l'on reçoit.</p>`,
 guide:['Le pot des intentions',`<p>Une <b>intention de prière</b>, c'est une personne ou une situation que l'on confie à Dieu : un grand-père malade, une amie triste, un pays en guerre.</p><p>Prenez un bocal. Chacun écrit sur de petits papiers des prénoms ou des situations qui lui tiennent à cœur. Chaque soir, au rendez-vous, tirez un papier au hasard et priez ensemble pour cette intention. On découvre ainsi ce qui compte pour chacun.</p>`],
 prov:["L'aveugle et son fils",`<p>Dans la Pastorale, un vieil aveugle marche vers la crèche, guidé par son fils. En arrivant devant l'Enfant Jésus, il retrouve la vue. Ces deux santons, l'aveugle s'appuyant sur l'épaule de son garçon, sont très aimés en Provence : ils rappellent que Noël est une lumière pour tous.</p>`]},
 
 {d:'2026-12-12',lit:"Samedi de la 2e semaine · Notre-Dame de Guadalupe",type:'savoir',title:'Pourquoi fait-on une crèche ?',body:`
 <h4>Une idée de saint François d'Assise</h4>
 <p>À Noël 1223, dans le village de Greccio, en Italie, saint François d'Assise voulut que les habitants <b>voient de leurs yeux</b> la pauvreté dans laquelle Jésus était né. Il installa dans une grotte une mangeoire avec du foin, un vrai bœuf et un vrai âne, et y fit célébrer la messe de Noël. Ce fut la première crèche.</p>
-<h4>Le mot « crèche »</h4>
+<h4>Le mot «&nbsp;crèche&nbsp;»</h4>
 <p>À l'origine, une crèche est une <b>mangeoire</b> pour les animaux. L'Évangile raconte que Marie a couché Jésus dans une mangeoire, car il n'y avait pas de place pour eux dans la salle commune.</p>
 <h4>Qui est dans la crèche ?</h4>
 <ul><li><b>Marie et Joseph</b>, les parents de Jésus.</li><li><b>L'Enfant Jésus</b>, qu'on ne pose dans la mangeoire que dans la nuit du 24 au 25 décembre.</li><li><b>Le bœuf et l'âne</b> : ils ne sont pas cités dans l'Évangile, mais dans un texte du prophète Isaïe.</li><li><b>L'ange et les bergers</b>, premiers prévenus de la naissance.</li><li><b>Les rois mages</b>, qui arrivent plus tard, à l'Épiphanie.</li></ul>`,
 guide:['Installer la crèche',`<p>Si ce n'est pas déjà fait, installez votre crèche ce week-end, près du coin prière.</p><ul><li>La mangeoire reste <b>vide</b> jusqu'au soir du 24 décembre : on attend Jésus.</li><li>Les <b>rois mages</b> commencent leur voyage loin de la crèche, à l'autre bout de la pièce, et avancent un peu chaque jour. Ils arriveront le jour de l'<b>Épiphanie</b>, qui sera fêtée le dimanche 3 janvier 2027.</li></ul>`],
-prov:['Aubagne, ville des santonniers',`<p>Près de Marseille, la ville d'<b>Aubagne</b> est réputée pour ses ateliers de santonniers et de céramistes. On y trouve des santons d'argile peints à la main, des tout petits (les « puces ») comme de grands santons habillés de vrais tissus. Chaque santonnier a son style, reconnaissable aux visages de ses personnages.</p>`]},
+prov:['Aubagne, ville des santonniers',`<p>Près de Marseille, la ville d'<b>Aubagne</b> est réputée pour ses ateliers de santonniers et de céramistes. On y trouve des santons d'argile peints à la main, des tout petits (les «&nbsp;puces&nbsp;») comme de grands santons habillés de vrais tissus. Chaque santonnier a son style, reconnaissable aux visages de ses personnages.</p>`]},
 
-{d:'2026-12-13',lit:"3e dimanche de l'Avent, dit « Gaudete » · Sainte Lucie",type:'evangile',title:'Un témoin de la lumière',body:`
+{d:'2026-12-13',lit:"3e dimanche de l'Avent, dit «&nbsp;Gaudete&nbsp;» · Sainte Lucie",type:'evangile',title:'Un témoin de la lumière',body:`
 <h4>L'histoire en clair</h4>
-<p>L'Évangile de saint Jean présente de nouveau Jean le Baptiste : « Il y eut un homme envoyé par Dieu ; son nom était Jean. Il était venu pour rendre témoignage à la Lumière. » Des chefs religieux de Jérusalem viennent l'interroger : « Qui es-tu ? Es-tu le Messie ? » Jean répond : « Non. Je suis la voix qui crie dans le désert. »</p>
-<blockquote>« Au milieu de vous se tient celui que vous ne connaissez pas. »<small>Évangile selon saint Jean, chapitre 1, verset 26</small></blockquote>
+<p>L'Évangile de saint Jean présente de nouveau Jean le Baptiste : «&nbsp;Il y eut un homme envoyé par Dieu ; son nom était Jean. Il était venu pour rendre témoignage à la Lumière.&nbsp;» Des chefs religieux de Jérusalem viennent l'interroger : «&nbsp;Qui es-tu ? Es-tu le Messie ?&nbsp;» Jean répond : «&nbsp;Non. Je suis la voix qui crie dans le désert.&nbsp;»</p>
+<blockquote>«&nbsp;Au milieu de vous se tient celui que vous ne connaissez pas.&nbsp;»<small>Évangile selon saint Jean, chapitre 1, verset 26</small></blockquote>
 <h4>Ce que cela veut dire</h4>
 <p>Un <b>témoin</b>, c'est quelqu'un qui raconte ce qu'il a vu. Jean ne parle pas de lui-même : il montre quelqu'un d'autre, Jésus. Et il dit une chose surprenante : Jésus est déjà là, parmi les gens, mais on ne le reconnaît pas toujours.</p>
 <h4>Pour en parler ensemble</h4>
 <p>Où avons-nous vu un peu de la lumière de Dieu cette semaine ? Chez qui ? Dans quel moment ?</p>`,
-guide:['La bougie rose de la joie',`<p>Ce soir, allumez trois bougies, dont la <b>rose</b>. Ce dimanche s'appelle <b>Gaudete</b>, un mot latin qui veut dire <b>« Réjouissez-vous ! »</b>. C'est le premier mot de la messe de ce jour, tiré d'une lettre de saint Paul : « Soyez toujours dans la joie du Seigneur. » À la messe, le prêtre porte parfois un vêtement rose.</p><p>Au rendez-vous du soir, chacun raconte <b>une joie</b> de sa semaine.</p>`],
-prov:['La Sainte-Luce',`<p>On dit en Provence, comme dans toute la France : <b>« À la Sainte-Luce, les jours croissent du saut d'une puce. »</b></p><p>Le dicton date de l'époque où le calendrier était un peu décalé et où le 13 décembre tombait presque au jour le plus court de l'année. Et il dit quelque chose de vrai : c'est vers la mi-décembre que le soleil commence à se coucher un peu plus tard chaque soir.</p>`]},
+guide:['La bougie rose de la joie',`<p>Ce soir, allumez trois bougies, dont la <b>rose</b>. Ce dimanche s'appelle <b>Gaudete</b>, un mot latin qui veut dire <b>«&nbsp;Réjouissez-vous !&nbsp;»</b>. C'est le premier mot de la messe de ce jour, tiré d'une lettre de saint Paul : «&nbsp;Soyez toujours dans la joie du Seigneur.&nbsp;» À la messe, le prêtre porte parfois un vêtement rose.</p><p>Au rendez-vous du soir, chacun raconte <b>une joie</b> de sa semaine.</p>`],
+prov:['La Sainte-Luce',`<p>On dit en Provence, comme dans toute la France : <b>«&nbsp;À la Sainte-Luce, les jours croissent du saut d'une puce.&nbsp;»</b></p><p>Le dicton date de l'époque où le calendrier était un peu décalé et où le 13 décembre tombait presque au jour le plus court de l'année. Et il dit quelque chose de vrai : c'est vers la mi-décembre que le soleil commence à se coucher un peu plus tard chaque soir.</p>`]},
 
 {d:'2026-12-14',lit:"Lundi de la 3e semaine · Saint Jean de la Croix",type:'priere',title:"La prière à l'ange gardien",body:`
-<p>Pendant l'Avent, les anges sont partout dans la Bible : l'ange Gabriel chez Marie, l'ange qui parle à Joseph en rêve, les anges qui chantent pour les bergers. Le mot « ange » veut dire <b>« messager »</b>.</p>
+<p>Pendant l'Avent, les anges sont partout dans la Bible : l'ange Gabriel chez Marie, l'ange qui parle à Joseph en rêve, les anges qui chantent pour les bergers. Le mot «&nbsp;ange&nbsp;» veut dire <b>«&nbsp;messager&nbsp;»</b>.</p>
 <p>Les catholiques croient que chaque personne a un <b>ange gardien</b> qui veille sur elle de la part de Dieu. Voici une prière ancienne pour lui parler :</p>
 <div class="prayer">Ange de Dieu,
 qui êtes mon gardien,
@@ -404,42 +415,42 @@ Amen.</div>
 guide:['Merci, pardon, s’il te plaît',`<p>Voici une façon simple de relire sa journée avec Dieu avant de dormir, en trois mots :</p><ul><li><b>Merci</b> pour un beau moment de la journée ;</li><li><b>Pardon</b> pour un moment où je n'ai pas été aimant ;</li><li><b>S'il te plaît</b> : je confie à Dieu ce qui m'inquiète pour demain.</li></ul><p>On peut le faire tout haut en famille au rendez-vous du soir, ou en silence, chacun dans son lit.</p>`],
 prov:['Les trois nappes',`<p>Pour le repas du 24 décembre au soir, la tradition provençale dresse la table avec <b>trois nappes blanches</b> superposées, <b>trois chandeliers</b> et les trois coupelles de blé de la Sainte-Barbe. Le chiffre trois rappelle la Trinité : le Père, le Fils et le Saint-Esprit.</p>`]},
 
-{d:'2026-12-15',lit:"Mardi de la 3e semaine",type:'chant',title:'« Douce nuit »',yt:'Douce nuit sainte nuit chant',body:`
+{d:'2026-12-15',lit:"Mardi de la 3e semaine",type:'chant',title:'«&nbsp;Douce nuit&nbsp;»',yt:'Douce nuit sainte nuit chant',body:`
 <p>C'est sans doute le chant de Noël le plus célèbre au monde. Il est né le <b>24 décembre 1818</b>, dans le petit village d'Oberndorf, en Autriche. Le prêtre, Joseph Mohr, avait écrit le texte ; l'instituteur et organiste, Franz Xaver Gruber, en composa la musique. On raconte que l'orgue de l'église était en panne et qu'on l'a chanté ce soir-là avec une simple guitare.</p>
 <h4>Un chant qui a fait le tour du monde</h4>
 <p>Il a été traduit dans plus de 300 langues. À Noël 1914, pendant la Première Guerre mondiale, des soldats ennemis l'auraient chanté chacun dans sa langue, d'une tranchée à l'autre, lors d'une trêve.</p>
 <p>Sa mélodie est très douce : c'est une berceuse pour l'Enfant Jésus. Écoutez-la dans le calme, lumières éteintes, avec seulement les bougies de la couronne.</p>`,
-guide:['Le pardon en famille',`<p>Jésus est venu pour réconcilier les hommes avec Dieu et entre eux. Avant Noël, c'est le bon moment pour « faire la paix ».</p><p>Ce soir, si chacun le veut, on peut se demander pardon pour une parole blessante ou une dispute de ces dernières semaines : <i>« Pardon pour… »</i>, et l'autre répond : <i>« Je te pardonne. »</i> Le pardon ne veut pas dire que ce n'était pas grave : il veut dire qu'on choisit de ne pas garder la rancune.</p>`],
+guide:['Le pardon en famille',`<p>Jésus est venu pour réconcilier les hommes avec Dieu et entre eux. Avant Noël, c'est le bon moment pour «&nbsp;faire la paix&nbsp;».</p><p>Ce soir, si chacun le veut, on peut se demander pardon pour une parole blessante ou une dispute de ces dernières semaines : <i>«&nbsp;Pardon pour…&nbsp;»</i>, et l'autre répond : <i>«&nbsp;Je te pardonne.&nbsp;»</i> Le pardon ne veut pas dire que ce n'était pas grave : il veut dire qu'on choisit de ne pas garder la rancune.</p>`],
 prov:['Le gros souper',`<p>Le 24 décembre au soir, avant la messe de minuit, les familles provençales partagent le <b>gros souper</b>. Malgré son nom, c'est un repas <b>maigre</b>, c'est-à-dire sans viande, car autrefois l'Église demandait de jeûner avant les grandes fêtes.</p><p>On y sert traditionnellement <b>sept plats</b> (en souvenir des sept douleurs de Marie, dit-on) : morue, cardons, épinards, céleri à l'anchoïade, escargots… selon les villages.</p>`]},
 
 {d:'2026-12-16',lit:"Mercredi de la 3e semaine",type:'action',title:'Rendre visite à quelqu’un',body:`
 <p>Aujourd'hui, rendez visite ou téléphonez longuement à une personne qui risque de passer les fêtes seule ou qui traverse un moment difficile : une voisine âgée, un parent malade, un ami qui vient de vivre un deuil.</p>
 <p>Vous pouvez apporter quelques biscuits faits maison, un dessin, ou simplement votre temps. L'essentiel est d'écouter.</p>
-<blockquote>« J'étais malade, et vous m'avez visité. »<small>Évangile selon saint Matthieu, chapitre 25, verset 36</small></blockquote>
+<blockquote>«&nbsp;J'étais malade, et vous m'avez visité.&nbsp;»<small>Évangile selon saint Matthieu, chapitre 25, verset 36</small></blockquote>
 <h4>Pourquoi ?</h4>
 <p>À Noël, Dieu ne reste pas loin : il vient nous rendre visite. Rendre visite à quelqu'un, c'est faire comme lui.</p>`,
 guide:['Le sacrement du pardon',`<p>Avant Noël, les paroisses proposent souvent des temps pour recevoir le <b>sacrement de réconciliation</b>, qu'on appelle aussi la <b>confession</b>. On y rencontre un prêtre, on lui dit ce que l'on regrette, et il donne le pardon de Dieu. Le prêtre n'a jamais le droit de répéter ce qu'il a entendu.</p><p>Ce sacrement est pour les personnes <b>baptisées</b>. Si ce n'est pas votre cas, vous pouvez tout de même aller voir un prêtre pour parler ou demander une bénédiction. Et il n'est jamais trop tard pour demander le baptême : chaque paroisse peut vous accompagner.</p>`],
 prov:['Les treize desserts',`<p>Après le gros souper, on pose sur la table <b>treize desserts</b>, en souvenir de Jésus et de ses douze apôtres lors de son dernier repas. Leur liste change d'un village à l'autre, mais on y trouve presque toujours des fruits secs, des nougats, la pompe à l'huile, des fruits frais et des douceurs locales. Les jours suivants, ce calendrier vous en présente quelques-uns.</p>`]},
 
-{d:'2026-12-17',lit:"17 décembre · Début des grandes antiennes « Ô »",type:'savoir',title:"Les sept « Ô » de l'Avent",body:`
-<p>Du <b>17 au 23 décembre</b>, l'Église entre dans la dernière ligne droite avant Noël. Chaque soir, dans la prière du soir des moines, des prêtres et des religieuses (appelée les <b>vêpres</b>), on chante une courte phrase qui commence par « Ô ». Ces phrases s'appellent les <b>grandes antiennes</b> (une antienne est un refrain chanté).</p>
+{d:'2026-12-17',lit:"17 décembre · Début des grandes antiennes «&nbsp;Ô&nbsp;»",type:'savoir',title:"Les sept «&nbsp;Ô&nbsp;» de l'Avent",body:`
+<p>Du <b>17 au 23 décembre</b>, l'Église entre dans la dernière ligne droite avant Noël. Chaque soir, dans la prière du soir des moines, des prêtres et des religieuses (appelée les <b>vêpres</b>), on chante une courte phrase qui commence par «&nbsp;Ô&nbsp;». Ces phrases s'appellent les <b>grandes antiennes</b> (une antienne est un refrain chanté).</p>
 <p>Chacune appelle Jésus par un nom tiré de la Bible :</p>
 <ul><li>17 déc. : Ô <b>Sagesse</b></li><li>18 déc. : Ô <b>Adonaï</b> (Seigneur)</li><li>19 déc. : Ô <b>Rameau de Jessé</b></li><li>20 déc. : Ô <b>Clé de David</b></li><li>21 déc. : Ô <b>Soleil levant</b></li><li>22 déc. : Ô <b>Roi des nations</b></li><li>23 déc. : Ô <b>Emmanuel</b></li></ul>
 <h4>Un message caché</h4>
-<p>En latin, ces noms commencent par : <b>S</b>apientia, <b>A</b>donai, <b>R</b>adix, <b>C</b>lavis, <b>O</b>riens, <b>R</b>ex, <b>E</b>mmanuel. Lisez leurs initiales à l'envers : <b>ERO CRAS</b>, ce qui signifie en latin <b>« Je serai là demain »</b>.</p>`,
-guide:['Ô Sagesse',`<p>Jusqu'au 23 décembre, votre guide vous donne chaque jour l'antienne « Ô » à dire au rendez-vous du soir. Une personne la lit lentement, puis tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i></p><p class="prayer" style="font-size:1.1em">Ô Sagesse, sortie de la bouche du Très-Haut, toi qui gouvernes l'univers avec force et douceur : viens nous enseigner le chemin de la sagesse !</p><p>La <b>sagesse</b>, ce n'est pas seulement savoir beaucoup de choses : c'est savoir ce qui est bon et vrai.</p>`],
-prov:['Les quatre mendiants',`<p>Parmi les treize desserts, on trouve toujours les <b>quatre mendiants</b> : des fruits secs dont la couleur rappelle les robes de quatre ordres de religieux qui vivaient de dons (on les appelait les « ordres mendiants ») :</p><ul><li>les <b>figues sèches</b> : les Franciscains ;</li><li>les <b>raisins secs</b> : les Dominicains ;</li><li>les <b>amandes</b> : les Carmes ;</li><li>les <b>noix ou noisettes</b> : les Augustins.</li></ul>`]},
+<p>En latin, ces noms commencent par : <b>S</b>apientia, <b>A</b>donai, <b>R</b>adix, <b>C</b>lavis, <b>O</b>riens, <b>R</b>ex, <b>E</b>mmanuel. Lisez leurs initiales à l'envers : <b>ERO CRAS</b>, ce qui signifie en latin <b>«&nbsp;Je serai là demain&nbsp;»</b>.</p>`,
+guide:['Ô Sagesse',`<p>Jusqu'au 23 décembre, votre guide vous donne chaque jour l'antienne «&nbsp;Ô&nbsp;» à dire au rendez-vous du soir. Une personne la lit lentement, puis tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i></p><p class="prayer" style="font-size:1.1em">Ô Sagesse, sortie de la bouche du Très-Haut, toi qui gouvernes l'univers avec force et douceur : viens nous enseigner le chemin de la sagesse !</p><p>La <b>sagesse</b>, ce n'est pas seulement savoir beaucoup de choses : c'est savoir ce qui est bon et vrai.</p>`],
+prov:['Les quatre mendiants',`<p>Parmi les treize desserts, on trouve toujours les <b>quatre mendiants</b> : des fruits secs dont la couleur rappelle les robes de quatre ordres de religieux qui vivaient de dons (on les appelait les «&nbsp;ordres mendiants&nbsp;») :</p><ul><li>les <b>figues sèches</b> : les Franciscains ;</li><li>les <b>raisins secs</b> : les Dominicains ;</li><li>les <b>amandes</b> : les Carmes ;</li><li>les <b>noix ou noisettes</b> : les Augustins.</li></ul>`]},
 
 {d:'2026-12-18',lit:"18 décembre",type:'evangile',title:'Le rêve de Joseph',body:`
 <h4>L'histoire en clair</h4>
 <p>Marie est promise en mariage à <b>Joseph</b>, un charpentier. Avant qu'ils habitent ensemble, Joseph apprend que Marie attend un enfant. Ce n'est pas le sien. Joseph est un homme juste et bon : il ne veut pas qu'on se moque de Marie, et il pense à la quitter discrètement. Mais pendant la nuit, un ange lui parle en rêve.</p>
-<blockquote>« Ne crains pas de prendre chez toi Marie, ton épouse : l'enfant qu'elle attend vient de l'Esprit Saint. Tu lui donneras le nom de Jésus. »<small>Évangile selon saint Matthieu, chapitre 1, versets 20-21</small></blockquote>
+<blockquote>«&nbsp;Ne crains pas de prendre chez toi Marie, ton épouse : l'enfant qu'elle attend vient de l'Esprit Saint. Tu lui donneras le nom de Jésus.&nbsp;»<small>Évangile selon saint Matthieu, chapitre 1, versets 20-21</small></blockquote>
 <p>À son réveil, Joseph fait ce que l'ange lui a demandé : il accueille Marie chez lui.</p>
 <h4>Ce que cela veut dire</h4>
-<p>Le nom <b>Jésus</b> signifie en hébreu <b>« Dieu sauve »</b>. Joseph ne dit pas un seul mot dans tout l'Évangile : il écoute, il fait confiance et il agit. Il sera le père qui protège et élève Jésus.</p>
+<p>Le nom <b>Jésus</b> signifie en hébreu <b>«&nbsp;Dieu sauve&nbsp;»</b>. Joseph ne dit pas un seul mot dans tout l'Évangile : il écoute, il fait confiance et il agit. Il sera le père qui protège et élève Jésus.</p>
 <h4>Pour en parler ensemble</h4>
 <p>Joseph fait confiance alors qu'il ne comprend pas tout. Avons-nous déjà dû faire confiance sans tout comprendre ?</p>`,
-guide:['Ô Adonaï',`<p>Ce soir, l'antienne appelle Jésus « Adonaï », un mot hébreu qui veut dire « Seigneur ». Elle rappelle Moïse, à qui Dieu a parlé dans un buisson qui brûlait sans se consumer.</p><p class="prayer" style="font-size:1.1em">Ô Adonaï, guide de ton peuple, toi qui es apparu à Moïse dans le buisson ardent et lui as donné la Loi sur la montagne : viens nous libérer, étends ta main vers nous !</p><p>Tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i> Vous pouvez ajouter : <i>« Saint Joseph, protège notre famille. »</i></p>`],
+guide:['Ô Adonaï',`<p>Ce soir, l'antienne appelle Jésus «&nbsp;Adonaï&nbsp;», un mot hébreu qui veut dire «&nbsp;Seigneur&nbsp;». Elle rappelle Moïse, à qui Dieu a parlé dans un buisson qui brûlait sans se consumer.</p><p class="prayer" style="font-size:1.1em">Ô Adonaï, guide de ton peuple, toi qui es apparu à Moïse dans le buisson ardent et lui as donné la Loi sur la montagne : viens nous libérer, étends ta main vers nous !</p><p>Tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i> Vous pouvez ajouter : <i>«&nbsp;Saint Joseph, protège notre famille.&nbsp;»</i></p>`],
 prov:["La pompe à l'huile",`<p>C'est l'un des treize desserts les plus attendus : une galette briochée, plate et dorée, parfumée à l'<b>huile d'olive</b> et à la <b>fleur d'oranger</b>.</p><p>La tradition veut qu'on ne la coupe pas au couteau : on la <b>rompt avec les mains</b>, comme Jésus a rompu le pain avec ses amis. La couper, dit-on, porterait malheur pour l'année.</p>`]},
 
 {d:'2026-12-19',lit:"19 décembre",type:'priere',title:"L'Angélus",body:`
@@ -455,32 +466,32 @@ prov:["La pompe à l'huile",`<p>C'est l'un des treize desserts les plus attendus
 ▹ et il a habité parmi nous.
 <i>Je vous salue, Marie…</i></div>
 <h4>Les mots expliqués</h4>
-<ul><li><b>Conçut du Saint-Esprit :</b> Marie est devenue enceinte par l'action de Dieu.</li><li><b>Servante :</b> Marie se met librement au service de Dieu.</li><li><b>Le Verbe</b> veut dire « la Parole de Dieu », c'est-à-dire Jésus. <b>Se faire chair</b>, c'est devenir un être humain, avec un vrai corps. C'est le grand mystère de Noël : on l'appelle l'<b>Incarnation</b>.</li></ul>`,
-guide:['Ô Rameau de Jessé',`<p><b>Jessé</b> était le père du roi David. Le prophète Isaïe avait annoncé qu'un nouveau rameau pousserait de cette vieille souche, comme une jeune pousse qui jaillit d'un arbre coupé. Jésus est de la famille de David : c'est lui, ce rameau.</p><p class="prayer" style="font-size:1.1em">Ô Rameau de Jessé, signe dressé devant les peuples, les rois se taisent devant toi et les nations t'appellent : viens nous délivrer, ne tarde plus !</p><p>Tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i></p>`],
+<ul><li><b>Conçut du Saint-Esprit :</b> Marie est devenue enceinte par l'action de Dieu.</li><li><b>Servante :</b> Marie se met librement au service de Dieu.</li><li><b>Le Verbe</b> veut dire «&nbsp;la Parole de Dieu&nbsp;», c'est-à-dire Jésus. <b>Se faire chair</b>, c'est devenir un être humain, avec un vrai corps. C'est le grand mystère de Noël : on l'appelle l'<b>Incarnation</b>.</li></ul>`,
+guide:['Ô Rameau de Jessé',`<p><b>Jessé</b> était le père du roi David. Le prophète Isaïe avait annoncé qu'un nouveau rameau pousserait de cette vieille souche, comme une jeune pousse qui jaillit d'un arbre coupé. Jésus est de la famille de David : c'est lui, ce rameau.</p><p class="prayer" style="font-size:1.1em">Ô Rameau de Jessé, signe dressé devant les peuples, les rois se taisent devant toi et les nations t'appellent : viens nous délivrer, ne tarde plus !</p><p>Tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i></p>`],
 prov:['Le nougat blanc et le nougat noir',`<p>Sur la table des treize desserts, on trouve presque toujours deux nougats : le <b>blanc</b>, tendre, au miel et aux amandes, et le <b>noir</b>, croquant, au miel caramélisé.</p><p>On dit en Provence que le blanc représente le bien et la pureté, et le noir le mal. Les deux sont sur la même table : la vie est faite de jours clairs et de jours sombres, et Noël vient éclairer les uns comme les autres.</p>`]},
 
 {d:'2026-12-20',lit:"4e dimanche de l'Avent",type:'evangile',title:"L'ange Gabriel chez Marie",body:`
 <h4>L'histoire en clair</h4>
-<p>Dieu envoie l'ange <b>Gabriel</b> à Nazareth, un petit village de Galilée, chez une jeune fille nommée <b>Marie</b>, promise en mariage à Joseph. L'ange lui dit : « Je te salue, comblée de grâce, le Seigneur est avec toi. » Marie est bouleversée. L'ange la rassure : « Sois sans crainte, Marie. Tu vas avoir un fils, tu lui donneras le nom de Jésus. On l'appellera Fils du Très-Haut. »</p>
-<p>Marie demande : « Comment cela va-t-il se faire ? » L'ange explique que ce sera l'œuvre de l'Esprit Saint, et ajoute : « Rien n'est impossible à Dieu. »</p>
-<blockquote>« Voici la servante du Seigneur ; que tout m'arrive selon ta parole. »<small>Évangile selon saint Luc, chapitre 1, verset 38</small></blockquote>
+<p>Dieu envoie l'ange <b>Gabriel</b> à Nazareth, un petit village de Galilée, chez une jeune fille nommée <b>Marie</b>, promise en mariage à Joseph. L'ange lui dit : «&nbsp;Je te salue, comblée de grâce, le Seigneur est avec toi.&nbsp;» Marie est bouleversée. L'ange la rassure : «&nbsp;Sois sans crainte, Marie. Tu vas avoir un fils, tu lui donneras le nom de Jésus. On l'appellera Fils du Très-Haut.&nbsp;»</p>
+<p>Marie demande : «&nbsp;Comment cela va-t-il se faire ?&nbsp;» L'ange explique que ce sera l'œuvre de l'Esprit Saint, et ajoute : «&nbsp;Rien n'est impossible à Dieu.&nbsp;»</p>
+<blockquote>«&nbsp;Voici la servante du Seigneur ; que tout m'arrive selon ta parole.&nbsp;»<small>Évangile selon saint Luc, chapitre 1, verset 38</small></blockquote>
 <h4>Ce que cela veut dire</h4>
-<p>Cette scène s'appelle l'<b>Annonciation</b>. Dieu ne force pas Marie : il lui demande son avis, et attend sa réponse. Marie pose une vraie question, puis elle dit « oui » avec confiance. Grâce à ce « oui », Dieu peut venir parmi nous.</p>
+<p>Cette scène s'appelle l'<b>Annonciation</b>. Dieu ne force pas Marie : il lui demande son avis, et attend sa réponse. Marie pose une vraie question, puis elle dit «&nbsp;oui&nbsp;» avec confiance. Grâce à ce «&nbsp;oui&nbsp;», Dieu peut venir parmi nous.</p>
 <h4>Pour en parler ensemble</h4>
-<p>À quoi, ou à qui, pourrions-nous dire « oui » cette semaine ?</p>`,
-guide:['Les quatre bougies · Ô Clé de David',`<p>Ce soir, les <b>quatre bougies</b> de la couronne brillent : Noël est tout proche.</p><p class="prayer" style="font-size:1.1em">Ô Clé de David, toi qui ouvres et personne ne ferme, toi qui fermes et personne n'ouvre : viens faire sortir de prison ceux qui sont assis dans le noir !</p><p>Une <b>clé</b> ouvre les portes : les chrétiens croient que Jésus ouvre la porte qui mène à Dieu, et libère de tout ce qui enferme. Tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i></p>`],
+<p>À quoi, ou à qui, pourrions-nous dire «&nbsp;oui&nbsp;» cette semaine ?</p>`,
+guide:['Les quatre bougies · Ô Clé de David',`<p>Ce soir, les <b>quatre bougies</b> de la couronne brillent : Noël est tout proche.</p><p class="prayer" style="font-size:1.1em">Ô Clé de David, toi qui ouvres et personne ne ferme, toi qui fermes et personne n'ouvre : viens faire sortir de prison ceux qui sont assis dans le noir !</p><p>Une <b>clé</b> ouvre les portes : les chrétiens croient que Jésus ouvre la porte qui mène à Dieu, et libère de tout ce qui enferme. Tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i></p>`],
 prov:['Calissons, oreillettes et dattes',`<p>Les treize desserts réservent aussi des douceurs fines : les <b>calissons d'Aix</b>, en pâte d'amande et melon confit, en forme de petite navette ; les <b>oreillettes</b>, fines pâtes frites saupoudrées de sucre ; et les <b>dattes</b>, souvent fourrées, qui rappellent l'Orient, la terre où Jésus est né.</p>`]},
 
 {d:'2026-12-21',lit:"21 décembre · Solstice d'hiver",type:'action',title:'Offrir un service',body:`
 <p>Aujourd'hui, chacun offre à un autre membre de la famille un <b>service</b>, sans rien attendre en retour : faire la vaisselle à sa place, ranger sa chambre avec lui, préparer son petit-déjeuner, l'aider dans ses devoirs.</p>
-<p>Vous pouvez aussi l'écrire sur un joli papier, comme un « bon cadeau » à glisser sous le sapin : un service vaut parfois plus qu'un objet.</p>
-<blockquote>« Le Fils de l'homme n'est pas venu pour être servi, mais pour servir. »<small>Évangile selon saint Marc, chapitre 10, verset 45</small></blockquote>
+<p>Vous pouvez aussi l'écrire sur un joli papier, comme un «&nbsp;bon cadeau&nbsp;» à glisser sous le sapin : un service vaut parfois plus qu'un objet.</p>
+<blockquote>«&nbsp;Le Fils de l'homme n'est pas venu pour être servi, mais pour servir.&nbsp;»<small>Évangile selon saint Marc, chapitre 10, verset 45</small></blockquote>
 <h4>Pourquoi ?</h4>
 <p>Jésus, que les chrétiens reconnaissent comme le Fils de Dieu, n'est pas né dans un palais mais dans une étable, et il a passé sa vie à prendre soin des autres. Servir, c'est la façon la plus concrète d'aimer.</p>`,
-guide:['Ô Soleil levant',`<p>Aujourd'hui, c'est le <b>solstice d'hiver</b> : la nuit la plus longue de l'année. Dès demain, les jours vont rallonger. Les premiers chrétiens y voyaient un beau signe : Jésus arrive comme la lumière qui revient.</p><p class="prayer" style="font-size:1.1em">Ô Soleil levant, splendeur de la lumière éternelle, soleil de justice : viens, illumine ceux qui sont assis dans la nuit et dans l'ombre de la mort !</p><p>Tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i></p>`],
-prov:['Le cacho-fiò',`<p>Le soir du 24 décembre, avant le gros souper, les familles provençales accomplissaient le rite du <b>cacho-fiò</b> (« allume-feu »). Le plus âgé et le plus jeune de la maison portaient ensemble une grosse bûche d'arbre fruitier, souvent d'olivier, de poirier ou d'amandier. Ils faisaient trois fois le tour de la table, l'arrosaient trois fois de vin cuit en prononçant une bénédiction pour la maison, puis la plaçaient dans la cheminée.</p>`]},
+guide:['Ô Soleil levant',`<p>Aujourd'hui, c'est le <b>solstice d'hiver</b> : la nuit la plus longue de l'année. Dès demain, les jours vont rallonger. Les premiers chrétiens y voyaient un beau signe : Jésus arrive comme la lumière qui revient.</p><p class="prayer" style="font-size:1.1em">Ô Soleil levant, splendeur de la lumière éternelle, soleil de justice : viens, illumine ceux qui sont assis dans la nuit et dans l'ombre de la mort !</p><p>Tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i></p>`],
+prov:['Le cacho-fiò',`<p>Le soir du 24 décembre, avant le gros souper, les familles provençales accomplissaient le rite du <b>cacho-fiò</b> («&nbsp;allume-feu&nbsp;»). Le plus âgé et le plus jeune de la maison portaient ensemble une grosse bûche d'arbre fruitier, souvent d'olivier, de poirier ou d'amandier. Ils faisaient trois fois le tour de la table, l'arrosaient trois fois de vin cuit en prononçant une bénédiction pour la maison, puis la plaçaient dans la cheminée.</p>`]},
 
-{d:'2026-12-22',lit:"22 décembre",type:'chant',title:'« Les anges dans nos campagnes »',yt:'Les anges dans nos campagnes chant Noël',body:`
+{d:'2026-12-22',lit:"22 décembre",type:'chant',title:'«&nbsp;Les anges dans nos campagnes&nbsp;»',yt:'Les anges dans nos campagnes chant Noël',body:`
 <p>Ce chant traditionnel français reprend la scène de la nuit de Noël : des anges apparaissent aux bergers dans les champs et chantent la gloire de Dieu.</p>
 <div class="prayer">Les anges dans nos campagnes
 ont entonné l'hymne des cieux,
@@ -488,45 +499,45 @@ et l'écho de nos montagnes
 redit ce chant mélodieux :
 Gloria in excelsis Deo !</div>
 <h4>Les mots expliqués</h4>
-<p><b>Gloria in excelsis Deo</b> est du latin : <b>« Gloire à Dieu au plus haut des cieux »</b>. Ce sont les paroles des anges dans l'Évangile de saint Luc. Le long « Glo-o-o-o-oria » est très joyeux à chanter tous ensemble !</p>
+<p><b>Gloria in excelsis Deo</b> est du latin : <b>«&nbsp;Gloire à Dieu au plus haut des cieux&nbsp;»</b>. Ce sont les paroles des anges dans l'Évangile de saint Luc. Le long «&nbsp;Glo-o-o-o-oria&nbsp;» est très joyeux à chanter tous ensemble !</p>
 <h4>Le saviez-vous ?</h4>
-<p>À la messe, le grand chant du « Gloire à Dieu » <b>n'est pas chanté le dimanche pendant l'Avent</b>. On le garde pour Noël, où il revient éclatant, souvent au son des cloches.</p>`,
-guide:['Ô Roi des nations',`<p class="prayer" style="font-size:1.1em">Ô Roi des nations, attendu par tous les peuples, pierre d'angle qui réunit ce qui était séparé : viens sauver l'homme que tu as formé de la terre !</p><p>Une <b>pierre d'angle</b> est la pierre qui tient deux murs ensemble dans une maison. Jésus rassemble les gens de tous les pays. Tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i></p><p>C'est aussi le moment de choisir à quelle messe de Noël vous irez : beaucoup de paroisses proposent une messe en début de soirée le 24, plus facile avec les enfants (horaires sur messes.info).</p>`],
+<p>À la messe, le grand chant du «&nbsp;Gloire à Dieu&nbsp;» <b>n'est pas chanté le dimanche pendant l'Avent</b>. On le garde pour Noël, où il revient éclatant, souvent au son des cloches.</p>`,
+guide:['Ô Roi des nations',`<p class="prayer" style="font-size:1.1em">Ô Roi des nations, attendu par tous les peuples, pierre d'angle qui réunit ce qui était séparé : viens sauver l'homme que tu as formé de la terre !</p><p>Une <b>pierre d'angle</b> est la pierre qui tient deux murs ensemble dans une maison. Jésus rassemble les gens de tous les pays. Tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i></p><p>C'est aussi le moment de choisir à quelle messe de Noël vous irez : beaucoup de paroisses proposent une messe en début de soirée le 24, plus facile avec les enfants (horaires sur messes.info).</p>`],
 prov:['Le vin cuit',`<p>Avec les treize desserts, on sert traditionnellement un <b>vin cuit</b> : un vin doux fabriqué en faisant chauffer longuement le jus de raisin frais avant sa fermentation. C'est aussi lui qu'on utilisait pour bénir la bûche du cacho-fiò.</p>`]},
 
 {d:'2026-12-23',lit:"23 décembre",type:'savoir',title:'Que se passe-t-il à Noël, à l’église ?',body:`
 <h4>Une fête très ancienne</h4>
-<p><b>Noël</b> vient du latin <i>natalis</i>, « naissance ». La Bible ne donne pas la date de naissance de Jésus : c'est au IVᵉ siècle, à Rome, que les chrétiens ont choisi de la fêter le 25 décembre, au moment où la lumière revient. Avec Pâques, c'est la plus grande fête chrétienne.</p>
+<p><b>Noël</b> vient du latin <i>natalis</i>, «&nbsp;naissance&nbsp;». La Bible ne donne pas la date de naissance de Jésus : c'est au IVᵉ siècle, à Rome, que les chrétiens ont choisi de la fêter le 25 décembre, au moment où la lumière revient. Avec Pâques, c'est la plus grande fête chrétienne.</p>
 <h4>Plusieurs messes</h4>
-<p>L'Église célèbre Noël par plusieurs messes : <b>la veille au soir</b>, <b>la nuit</b> (la célèbre « messe de minuit », aujourd'hui souvent plus tôt) et <b>le jour</b> du 25 décembre. On peut choisir celle qui convient à la famille.</p>
+<p>L'Église célèbre Noël par plusieurs messes : <b>la veille au soir</b>, <b>la nuit</b> (la célèbre «&nbsp;messe de minuit&nbsp;», aujourd'hui souvent plus tôt) et <b>le jour</b> du 25 décembre. On peut choisir celle qui convient à la famille.</p>
 <h4>Ce que vous verrez</h4>
 <ul><li>Le prêtre ne porte plus du violet, mais du <b>blanc</b> ou de l'<b>or</b>, couleurs de la fête.</li><li>Le chant du <b>Gloire à Dieu</b> revient, souvent avec les cloches.</li><li>On lit le récit de la naissance de Jésus.</li><li>L'église est pleine : beaucoup de personnes ne viennent qu'à Noël, et elles sont les bienvenues. Personne ne vous demandera si vous venez souvent.</li></ul>`,
-guide:['Ô Emmanuel',`<p>Voici la dernière antienne. Relisez les initiales latines des sept « Ô » à l'envers : <b>ERO CRAS</b>, <b>« Je serai là demain »</b>.</p><p class="prayer" style="font-size:1.1em">Ô Emmanuel, notre roi, espérance et Sauveur de tous les peuples : viens nous sauver, Seigneur notre Dieu !</p><p>Tout le monde répond : <i>« Viens, Seigneur Jésus ! »</i> Demain, c'est la veille de Noël : préparez l'Enfant Jésus de la crèche dans un endroit caché, prêt à être posé dans la mangeoire.</p>`],
-prov:['La part du pauvre',`<p>Sur la table du gros souper, de nombreuses familles provençales ajoutaient <b>un couvert de plus</b> : la « part du pauvre ». Il était réservé au voyageur ou à la personne dans le besoin qui viendrait frapper à la porte ce soir-là, en souvenir de Marie et Joseph qui n'avaient pas trouvé de place pour dormir à Bethléem.</p>`]},
+guide:['Ô Emmanuel',`<p>Voici la dernière antienne. Relisez les initiales latines des sept «&nbsp;Ô&nbsp;» à l'envers : <b>ERO CRAS</b>, <b>«&nbsp;Je serai là demain&nbsp;»</b>.</p><p class="prayer" style="font-size:1.1em">Ô Emmanuel, notre roi, espérance et Sauveur de tous les peuples : viens nous sauver, Seigneur notre Dieu !</p><p>Tout le monde répond : <i>«&nbsp;Viens, Seigneur Jésus !&nbsp;»</i> Demain, c'est la veille de Noël : préparez l'Enfant Jésus de la crèche dans un endroit caché, prêt à être posé dans la mangeoire.</p>`],
+prov:['La part du pauvre',`<p>Sur la table du gros souper, de nombreuses familles provençales ajoutaient <b>un couvert de plus</b> : la «&nbsp;part du pauvre&nbsp;». Il était réservé au voyageur ou à la personne dans le besoin qui viendrait frapper à la porte ce soir-là, en souvenir de Marie et Joseph qui n'avaient pas trouvé de place pour dormir à Bethléem.</p>`]},
 
 {d:'2026-12-24',lit:"Veille de Noël",type:'evangile',title:'Jésus est né à Bethléem',body:`
 <h4>L'histoire en clair</h4>
 <p>L'empereur romain Auguste ordonne de recenser tous les habitants de l'empire. Joseph et Marie, qui attend son bébé, quittent Nazareth pour <b>Bethléem</b>, la ville du roi David, d'où vient la famille de Joseph. Là-bas, il n'y a pas de place pour eux dans la salle commune. Marie met au monde son fils, l'emmaillote et le couche dans une <b>mangeoire</b>.</p>
 <p>Dans la nuit, des <b>bergers</b> gardent leurs troupeaux. Un ange leur apparaît, entouré de lumière :</p>
-<blockquote>« Ne craignez pas, je vous annonce une bonne nouvelle, une grande joie pour tout le peuple : aujourd'hui vous est né un Sauveur, le Christ, le Seigneur. »<small>Évangile selon saint Luc, chapitre 2, versets 10-11</small></blockquote>
-<p>Soudain, une foule d'anges chante : « Gloire à Dieu au plus haut des cieux, et paix sur la terre aux hommes qu'il aime ! »</p>
+<blockquote>«&nbsp;Ne craignez pas, je vous annonce une bonne nouvelle, une grande joie pour tout le peuple : aujourd'hui vous est né un Sauveur, le Christ, le Seigneur.&nbsp;»<small>Évangile selon saint Luc, chapitre 2, versets 10-11</small></blockquote>
+<p>Soudain, une foule d'anges chante : «&nbsp;Gloire à Dieu au plus haut des cieux, et paix sur la terre aux hommes qu'il aime !&nbsp;»</p>
 <h4>Ce que cela veut dire</h4>
-<p>Dieu aurait pu naître dans un palais. Il choisit une étable, et il se fait d'abord connaître à des bergers, des gens pauvres et peu considérés à l'époque. Noël dit que personne n'est trop petit pour Dieu. Le mot <b>Évangile</b> signifie d'ailleurs « bonne nouvelle ».</p>
+<p>Dieu aurait pu naître dans un palais. Il choisit une étable, et il se fait d'abord connaître à des bergers, des gens pauvres et peu considérés à l'époque. Noël dit que personne n'est trop petit pour Dieu. Le mot <b>Évangile</b> signifie d'ailleurs «&nbsp;bonne nouvelle&nbsp;».</p>
 <h4>Pour en parler ensemble</h4>
 <p>Si nous avions été à la place des bergers, qu'aurions-nous ressenti ?</p>`,
-guide:['La veillée de Noël',`<p>Ce soir, c'est la <b>nuit de Noël</b>. Si vous allez à la messe, vous entendrez cet Évangile.</p><p>En rentrant, réunissez-vous devant la crèche. Allumez toutes les bougies de la couronne. Le plus jeune (ou chacun à son tour) pose l'<b>Enfant Jésus</b> dans la mangeoire. Puis dites ensemble : <i>« Jésus, bienvenue chez nous ! »</i>, et chantez ou écoutez un chant de Noël.</p><p>Demain, une dernière surprise vous attend tout en haut du sapin : l'étoile.</p>`],
+guide:['La veillée de Noël',`<p>Ce soir, c'est la <b>nuit de Noël</b>. Si vous allez à la messe, vous entendrez cet Évangile.</p><p>En rentrant, réunissez-vous devant la crèche. Allumez toutes les bougies de la couronne. Le plus jeune (ou chacun à son tour) pose l'<b>Enfant Jésus</b> dans la mangeoire. Puis dites ensemble : <i>«&nbsp;Jésus, bienvenue chez nous !&nbsp;»</i>, et chantez ou écoutez un chant de Noël.</p><p>Demain, une dernière surprise vous attend tout en haut du sapin : l'étoile.</p>`],
 prov:['Le pastrage',`<p>Dans quelques villages de Provence, comme aux <b>Baux-de-Provence</b>, la messe de minuit est accompagnée du <b>pastrage</b> : des bergers et bergères en costume traditionnel entrent dans l'église au son des tambourins et offrent un agneau nouveau-né, couché dans une petite charrette décorée de bougies et tirée par un bélier.</p>`]},
 
-{d:'2026-12-25',lit:"Nativité du Seigneur · Noël",type:'chant',title:'Joyeux Noël ! « Il est né, le divin Enfant »',yt:'Il est né le divin enfant chant Noël',body:`
+{d:'2026-12-25',lit:"Nativité du Seigneur · Noël",type:'chant',title:'Joyeux Noël ! «&nbsp;Il est né, le divin Enfant&nbsp;»',yt:'Il est né le divin enfant chant Noël',body:`
 <p><b>Joyeux Noël à toute la famille !</b> Le chemin de l'Avent est terminé : Jésus est né. Les chrétiens croient qu'en lui, Dieu s'est fait tout petit pour venir habiter avec nous.</p>
-<blockquote>« Le Verbe s'est fait chair, et il a habité parmi nous. »<small>Évangile selon saint Jean, chapitre 1, verset 14</small></blockquote>
+<blockquote>«&nbsp;Le Verbe s'est fait chair, et il a habité parmi nous.&nbsp;»<small>Évangile selon saint Jean, chapitre 1, verset 14</small></blockquote>
 <p>Pour fêter cela, voici un chant joyeux, très ancien et très populaire en France :</p>
 <div class="prayer">Il est né, le divin Enfant,
 jouez, hautbois, résonnez, musettes !
 Il est né, le divin Enfant,
 chantons tous son avènement !</div>
 <h4>Les mots expliqués</h4>
-<ul><li>Le <b>hautbois</b> et la <b>musette</b> (une petite cornemuse) étaient les instruments des bergers.</li><li><b>Son avènement :</b> son arrivée parmi nous, exactement ce que veut dire le mot « Avent ».</li></ul>`,
+<ul><li>Le <b>hautbois</b> et la <b>musette</b> (une petite cornemuse) étaient les instruments des bergers.</li><li><b>Son avènement :</b> son arrivée parmi nous, exactement ce que veut dire le mot «&nbsp;Avent&nbsp;».</li></ul>`,
 guide:["Noël ne s'arrête pas aujourd'hui",`<p>Pour l'Église, Noël dure plus d'une journée : c'est tout un <b>temps de Noël</b>.</p><ul><li><b>Dimanche 27 décembre :</b> fête de la Sainte Famille, Jésus, Marie et Joseph.</li><li><b>1er janvier :</b> fête de Marie, Mère de Dieu.</li><li><b>Dimanche 3 janvier :</b> l'Épiphanie, les mages arrivent à la crèche.</li><li><b>Dimanche 10 janvier :</b> le Baptême de Jésus, fin du temps de Noël.</li></ul><p>Gardez votre crèche, votre coin prière et votre rendez-vous du soir. Et si ce chemin vous a donné envie d'aller plus loin, les paroisses proposent des parcours pour les débutants (par exemple les soirées <b>Alpha</b>) et le catéchisme pour les jeunes.</p>`],
 prov:['Jusqu’à la Chandeleur',`<p>En Provence, on dit que les treize desserts restent sur la table <b>trois jours</b> après Noël. Et la crèche, elle, reste installée longtemps : jusqu'à la <b>Chandeleur</b>, le 2 février, quarante jours après Noël, jour où l'on fête la présentation de Jésus au Temple.</p>`]}
 ];
@@ -592,10 +603,22 @@ function starPath(){let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/
 
 function buildTiles(){
 const box=$('#tiles');box.innerHTML=DAYS.map((_,i)=>tileHTML(i)).join('');
-ROWS.forEach(([y,ids])=>{const w=ids.length*TW+(ids.length-1)*GAP;let x=50-w/2;ids.forEach(i=>{const el=box.children[i];el.style.left=x+'%';el.style.top=y+'%';x+=TW+GAP})});
+place(1.05);
 box.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)tap(+t.dataset.i,t)});
 box.addEventListener('keydown',keyNav);
 refresh()}
+
+function place(a){
+const k=a>1.05?1.05/a*1.12:1,tw=TW*k,gap=GAP*k,box=$('#tiles');
+ROWS.forEach(([y,ids])=>{const w=ids.length*tw+(ids.length-1)*gap;let x=50-w/2;ids.forEach(i=>{const el=box.children[i];el.style.left=x+'%';el.style.top=y+'%';el.style.width=tw+'%';x+=tw+gap})});
+const s=box.children[STAR],sw=14*k;s.style.width=sw+'%';s.style.left=(50-sw/2)+'%'}
+function fit(){
+const st=$('#stage');
+if(innerWidth<=560){st.style.width='';st.style.height='';st.style.aspectRatio='';place(1.05);return}
+const portrait=matchMedia('(max-aspect-ratio:1/1),(max-width:900px)').matches;
+const W=st.parentElement.clientWidth,H=portrait?innerHeight-24:st.parentElement.clientHeight;
+const a=Math.min(1.3,Math.max(1,W/H));let w=Math.min(W,H*a);
+st.style.aspectRatio='auto';st.style.width=w+'px';st.style.height=(w/a)+'px';place(a)}
 
 function refresh(){
 document.querySelectorAll('.tile').forEach(el=>{const i=+el.dataset.i,dd=DAYS[i];const u=unlocked(i),o=opened.has(dd.d);
@@ -637,12 +660,14 @@ sh.innerHTML=`<header class="shead"><div class="t"><div class="dd" id="m-date">$
 <a class="reading" href="https://www.aelf.org/${dd.d}/romain/messe" target="_blank" rel="noopener">${IC.evangile}<span>Les lectures de la messe du jour<small>Textes officiels sur le site AELF</small></span></a>
 <section class="box prov"><h3>${IC.soleil}Bonus · En Provence</h3><h4>${dd.prov[0]}</h4>${dd.prov[1]}<p class="note">À découvrir, pour le plaisir de connaître cette tradition.</p></section></aside></div>
 <nav class="nav"><button type="button" id="mp" ${prev<0||!unlocked(prev)?'disabled':''}>← Jour précédent</button><button type="button" class="close" id="mc">Fermer</button><button type="button" id="mn" ${next>=DAYS.length||!unlocked(next)?'disabled':''}>Jour suivant →</button></nav>`;
-$('#modal').hidden=false;sh.scrollTop=0;sh.style.animation='none';void sh.offsetWidth;sh.style.animation='';
+$('#modal').hidden=false;Music.duck(.45);sh.scrollTop=0;
+const yt=sh.querySelector('.yt');if(yt)yt.addEventListener('click',()=>{if(Music.isOn()){setMus(false,false);toast('Musique en pause pendant le chant')}});
+sh.style.animation='none';void sh.offsetWidth;sh.style.animation='';
 $('#mx').onclick=$('#mc').onclick=closeModal;
 $('#mp').onclick=()=>step(-1);$('#mn').onclick=()=>step(1);
 $('#mc').focus({preventScroll:true})}
 function step(d){const j=cur+d;if(j<0||j>=DAYS.length||!unlocked(j))return;const el=document.querySelector(`.tile[data-i="${j}"]`);if(!opened.has(DAYS[j].d)&&!parent){opened.add(DAYS[j].d);save()}refresh();openModal(j,el)}
-function closeModal(){$('#modal').hidden=true;refresh();if(lastEl)lastEl.focus({preventScroll:true})}
+function closeModal(){$('#modal').hidden=true;Music.duck(1);refresh();if(lastEl)lastEl.focus({preventScroll:true})}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
 const ORDER=[[STAR],...ROWS.slice().reverse().map(r=>r[1])];
@@ -657,7 +682,47 @@ $('#p-cancel').onclick=()=>$('#pdlg').hidden=true;
 $('#p-go').onclick=()=>{parent=true;$('#pdlg').hidden=true;refresh();toast('Mode parent : toutes les fenêtres sont accessibles')};
 $('#p-reset').onclick=()=>{opened.clear();save();$('#pdlg').hidden=true;refresh();toast('Toutes les fenêtres ont été refermées')};
 
-buildScene();buildTree();buildTiles();
+const Music=(()=>{
+let ctx=null,master,rev,bus,timers=[],on=false,idx=0,dk=1;const VOL=.55;
+const NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const M=s=>{const m=/^([A-G])(\d)$/.exec(s);return 12*(+m[2]+1)+NM[m[1]]};
+const F=m=>440*Math.pow(2,(m-69)/12);
+function init(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();master=ctx.createGain();master.gain.value=0.0001;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);rev=ctx.createConvolver();const n=Math.floor(ctx.sampleRate*2.8),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.35;rev.connect(wet);wet.connect(master);return true}
+function env(t,peak,att,dec){const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+att+dec);g.connect(bus);return g}
+function parts(t,m,v,list){const f=F(m);list.forEach(([r,a,d])=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=f*r;o.connect(env(t,v*a,.004,d));o.start(t);o.stop(t+d+.1)})}
+const box=(t,m,v)=>parts(t,m,v,[[1,1,1.7],[2,.22,.7],[4.2,.05,.25]]);
+const bell=(t,m,v)=>parts(t,m,v,[[1,1,2.8],[2.76,.3,1.2],[5.4,.1,.5],[.5,.12,2.2]]);
+function harp(t,m,v){const o=ctx.createOscillator();o.type='triangle';o.frequency.value=F(m);const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1600;o.connect(lp);lp.connect(env(t,v,.005,1.8));o.start(t);o.stop(t+2)}
+function pad(t,m,v,dur){const g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+1.4);g.gain.setValueAtTime(v,t+dur);g.gain.linearRampToValueAtTime(0.0001,t+dur+1.8);const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.connect(g);g.connect(bus);[-6,6].forEach(c=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=F(m);o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+dur+2)})}
+const CH={C:[48,52,55,60],G:[43,47,50,55],G7:[43,47,53,55],F:[41,45,48,53],Am:[45,48,52,57],Em:[40,47,52,55],Dm:[38,45,50,53]};
+const SN='G4 3 A4 1 G4 2 E4 6 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12'.split(' ');
+const SNC=['C','C','C','C','G','G','C','C','F','F','C','C','F','F','C','C','G','G7','C','C','C','G7','C','C'];
+function silent(t0,v){const E=.42,arp=(tb,ch)=>{const c=CH[ch];[[0,c[0],.5],[1,c[2],.22],[2,c[3],.22],[3,c[1]+12,.2],[4,c[3],.18],[5,c[2],.18]].forEach(([k,m,g])=>harp(tb+k*E,m,g))};
+arp(t0,'C');arp(t0+6*E,'C');const ms=t0+12*E;
+SNC.forEach((ch,b)=>{const tb=ms+b*6*E;if(v==='a')arp(tb,ch);else{const c=CH[ch];harp(tb,c[0],.45);harp(tb+3*E,c[0]+12,.25);c.slice(1).forEach(m=>pad(tb,m+12,.03,6*E-.2))}});
+let t=ms;for(let i=0;i<SN.length;i+=2){const m=M(SN[i]);if(v==='a')box(t,m+12,.3);else{bell(t,m+12,.16);harp(t,m,.22)}t+=SN[i+1]*E}
+bell(t,72,.12);bell(t,76,.1);bell(t,79,.1);return t-t0+3}
+function ambient(t0){const seq=['C','Am','F','G','C','Em','Dm','G'],L=4.2;seq.forEach((ch,i)=>{const tb=t0+i*L,c=CH[ch];c.slice(1).forEach(m=>pad(tb,m+12,.035,L));harp(tb,c[0],.3);for(let k=0;k<3;k++){const m=c[(Math.random()*4)|0]+24+(Math.random()<.3?12:0);box(tb+k*1.3+Math.random()*.4,m,.12+Math.random()*.08)}});return seq.length*L+1.5}
+const PL=[t=>silent(t,'a'),ambient,t=>silent(t,'b'),ambient];
+function next(){if(!on)return;const d=PL[idx%PL.length](ctx.currentTime+.1);idx++;timers.push(setTimeout(next,Math.max(1,d-.6)*1000))}
+function start(){if(!ctx&&!init())return false;if(ctx.resume)ctx.resume();if(on)return true;on=true;bus=ctx.createGain();bus.connect(master);bus.connect(rev);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(VOL*dk,ctx.currentTime,.5);next();return true}
+function stop(){if(!on)return;on=false;timers.forEach(clearTimeout);timers=[];master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0.0001,ctx.currentTime,.2);const b=bus;setTimeout(()=>{try{b.disconnect()}catch(e){}if(!on&&ctx.suspend)ctx.suspend()},1200)}
+function duck(x){dk=x;if(on)master.gain.setTargetAtTime(VOL*dk,ctx.currentTime,.4)}
+return{start,stop,duck,isOn:()=>on}})();
+
+const mus=$('#mus');
+function setMus(play,remember){if(play){if(!Music.start()){toast("La musique n'est pas disponible sur ce navigateur");return}}else Music.stop();mus.classList.toggle('on',Music.isOn());mus.classList.remove('wait');mus.setAttribute('aria-pressed',String(Music.isOn()));if(remember){try{localStorage.setItem('avent2026.music',play?'1':'0')}catch(e){}}}
+mus.onclick=()=>{const p=!Music.isOn();setMus(p,true);toast(p?'Musique de Noël activée':'Musique coupée')};
+let pref=false;try{pref=localStorage.getItem('avent2026.music')==='1'}catch(e){}
+if(pref){mus.classList.add('wait');const h=e=>{document.removeEventListener('pointerdown',h,true);document.removeEventListener('keydown',h,true);if(e.target&&e.target.closest&&e.target.closest('#mus'))return;setMus(true,false)};document.addEventListener('pointerdown',h,true);document.addEventListener('keydown',h,true)}
+
+const fsb=$('#fs'),de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen;
+if(!rq)fsb.hidden=true;
+fsb.onclick=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;try{if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const pr=rq.call(de);if(pr&&pr.catch)pr.catch(()=>toast("Le plein écran n'est pas autorisé ici"))}}catch(e){toast("Le plein écran n'est pas autorisé ici")}};
+const fsUp=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;fsb.querySelector('span').textContent=fe?'Quitter le plein écran':'Plein écran';setTimeout(fit,120)};
+document.addEventListener('fullscreenchange',fsUp);document.addEventListener('webkitfullscreenchange',fsUp);
+
+buildScene();buildTree();buildTiles();fit();addEventListener('resize',fit);
 }
 </script>
 </body>
